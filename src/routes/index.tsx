@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, HeartHandshake, Landmark, Megaphone, UsersRound } from "lucide-react";
+import { ArrowRight, HeartHandshake, Landmark, Megaphone, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { textFor, useLocale } from "@/components/locale-provider";
-import { EditorialEmpty, PageIntro, PortraitPlaceholder, SectionHeading, SiteFrame, TextLink } from "@/components/site-frame";
+import { EditorialEmpty, PortraitPlaceholder, SectionHeading, SiteFrame, TextLink } from "@/components/site-frame";
+import { homepageContentQuery } from "@/lib/public-content";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(homepageContentQuery),
   head: () => ({
     meta: [
       { title: "Sharda Raj | Public Service & Social Justice" },
@@ -27,6 +29,7 @@ const serviceAreas = [
 
 function HomePage() {
   const { locale } = useLocale();
+  const home = Route.useLoaderData();
   const isHindi = locale === "hi";
 
   return (
@@ -85,8 +88,20 @@ function HomePage() {
           <SectionHeading eyebrow={textFor(locale, "सार्वजनिक जीवन", "Public Life")} title={textFor(locale, "जनसेवा की यात्रा", "A Public Journey")} description={textFor(locale, "महत्वपूर्ण पड़ाव सत्यापित जानकारी के साथ क्रमवार साझा किए जाएँगे।", "Verified milestones will be shared here in chronological order.")} />
           <div className="mb-8"><TextLink to="/public-journey">{textFor(locale, "पूरी यात्रा देखें", "View the full journey")}</TextLink></div>
         </div>
-        <EditorialEmpty title={textFor(locale, "सत्यापित पड़ाव शीघ्र प्रकाशित होंगे", "Verified milestones will be published here")}
-          description={textFor(locale, "तिथियाँ, दायित्व और सार्वजनिक उपलब्धियाँ पुष्टि के बाद ही जोड़ी जाएँगी।", "Dates, responsibilities and milestones will appear only after verification.")} />
+        {home.timeline.length ? (
+          <div className="grid gap-5 border-t border-border pt-5 md:grid-cols-3">
+            {home.timeline.map((milestone) => (
+              <article key={milestone.id} className="border-l border-primary/40 pl-5">
+                <p className="text-sm font-semibold tabular-nums text-primary">{milestone.year}</p>
+                <h3 className="mt-2 font-hindi text-xl font-bold">{textFor(locale, milestone.title_hi, milestone.title_en)}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{textFor(locale, milestone.description_hi, milestone.description_en)}</p>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <EditorialEmpty title={textFor(locale, "सत्यापित पड़ाव शीघ्र प्रकाशित होंगे", "Verified milestones will be published here")}
+            description={textFor(locale, "तिथियाँ, दायित्व और सार्वजनिक उपलब्धियाँ पुष्टि के बाद ही जोड़ी जाएँगी।", "Dates, responsibilities and milestones will appear only after verification.")} />
+        )}
       </section>
 
       <section className="border-y border-border bg-secondary/60">
@@ -129,8 +144,25 @@ function HomePage() {
             <SectionHeading eyebrow={textFor(locale, "समाचार कक्ष", "Newsroom")} title={textFor(locale, "नवीनतम अपडेट", "Latest Updates")} description={textFor(locale, "प्रकाशित समाचार और आधिकारिक वक्तव्य यहाँ उपलब्ध होंगे।", "Published news and official statements will appear here.")} />
             <TextLink to="/news">{textFor(locale, "समाचार कक्ष देखें", "Visit the newsroom")}</TextLink>
           </div>
-          <EditorialEmpty title={textFor(locale, "अभी कोई समाचार प्रकाशित नहीं है", "No news has been published yet")}
-            description={textFor(locale, "यहाँ केवल संपादकीय पुष्टि के बाद प्रकाशित सामग्री दिखाई जाएगी।", "Only editorially verified content will be shown here.")} />
+          {home.news.length ? (
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {home.news.map((article) => (
+                <article key={article.id} className="border border-border bg-background">
+                  {article.featured_image ? <img src={article.featured_image} alt={textFor(locale, article.title_hi, article.title_en)} loading="lazy" className="aspect-[16/9] w-full object-cover" /> : <div className="aspect-[16/9] border-b border-border bg-secondary/60" aria-hidden="true" />}
+                  <div className="p-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">{article.category.replaceAll("-", " ")}</p>
+                    {article.published_at && <time className="mt-2 block text-xs text-muted-foreground" dateTime={article.published_at}>{new Date(article.published_at).toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "short", year: "numeric" })}</time>}
+                    <h3 className="mt-3 font-hindi text-xl font-bold leading-snug">{textFor(locale, article.title_hi, article.title_en)}</h3>
+                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{textFor(locale, article.excerpt_hi, article.excerpt_en)}</p>
+                    <div className="mt-4"><Link to="/news/$slug" params={{ slug: article.slug }} className="text-sm font-semibold text-primary">{textFor(locale, "पूरा पढ़ें", "Read more")} <span aria-hidden="true">→</span></Link></div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <EditorialEmpty title={textFor(locale, "अभी कोई समाचार प्रकाशित नहीं है", "No news has been published yet")}
+              description={textFor(locale, "यहाँ केवल संपादकीय पुष्टि के बाद प्रकाशित सामग्री दिखाई जाएगी।", "Only editorially verified content will be shown here.")} />
+          )}
         </div>
       </section>
 
@@ -140,8 +172,15 @@ function HomePage() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">{textFor(locale, "सार्वजनिक संदेश", "Public Statement")}</p>
             <h2 className="font-hindi text-3xl font-bold sm:text-4xl">{textFor(locale, "जनहित में स्पष्ट और जिम्मेदार संवाद।", "Clear and responsible dialogue in the public interest.")}</h2>
           </div>
-          <EditorialEmpty title={textFor(locale, "कोई वक्तव्य प्रकाशित नहीं है", "No statement is currently published")}
-            description={textFor(locale, "प्रकाशित संदेश केवल आधिकारिक स्वीकृति के बाद यहाँ दिखेंगे।", "Officially approved messages will be displayed here once available.")} />
+          {home.statements[0] ? (
+            <blockquote className="border-l-2 border-primary pl-6 py-2">
+              <p className="font-hindi text-2xl font-semibold leading-relaxed">{textFor(locale, home.statements[0].content_hi, home.statements[0].content_en)}</p>
+              {(home.statements[0].title_hi || home.statements[0].title_en) && <cite className="mt-5 block text-sm not-italic text-muted-foreground">{textFor(locale, home.statements[0].title_hi, home.statements[0].title_en)}</cite>}
+            </blockquote>
+          ) : (
+            <EditorialEmpty title={textFor(locale, "कोई वक्तव्य प्रकाशित नहीं है", "No statement is currently published")}
+              description={textFor(locale, "प्रकाशित संदेश केवल आधिकारिक स्वीकृति के बाद यहाँ दिखेंगे।", "Officially approved messages will be displayed here once available.")} />
+          )}
         </div>
       </section>
 

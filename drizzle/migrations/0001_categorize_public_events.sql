@@ -1,0 +1,1 @@
+ALTER TABLE public.events ADD COLUMN category text NOT NULL DEFAULT 'events' CHECK (category IN ('meetings', 'visits', 'discussions', 'events'));

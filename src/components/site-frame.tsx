@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,7 @@ const navigation = [
   { to: "/contact", en: "Contact", hi: "संपर्क" },
 ] as const;
 
-export function SiteFrame({ children }: { children: React.ReactNode }) {
+export function SiteFrame({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <a
@@ -210,7 +210,7 @@ export function EditorialEmpty({ title, description }: { title: string; descript
   );
 }
 
-export function TextLink({ to, children }: { to: string; children: React.ReactNode }) {
+export function TextLink({ to, children }: { to: "/about" | "/public-journey" | "/public-connect" | "/gallery" | "/news"; children: ReactNode }) {
   return (
     <Link to={to} className="group inline-flex items-center gap-2 text-sm font-semibold text-primary">
       {children}

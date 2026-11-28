@@ -14,7 +14,369 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contact_rate_limits: {
+        Row: {
+          client_hash: string
+          request_count: number
+          window_started_at: string
+        }
+        Insert: {
+          client_hash: string
+          request_count?: number
+          window_started_at: string
+        }
+        Update: {
+          client_hash?: string
+          request_count?: number
+          window_started_at?: string
+        }
+        Relationships: []
+      }
+      contact_submissions: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          message: string
+          name: string
+          phone: string
+          status: string
+          subject: string
+          website: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          message: string
+          name: string
+          phone: string
+          status?: string
+          subject: string
+          website?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          message?: string
+          name?: string
+          phone?: string
+          status?: string
+          subject?: string
+          website?: string
+        }
+        Relationships: []
+      }
+      events: {
+        Row: {
+          category: string
+          created_at: string
+          description_en: string
+          description_hi: string
+          event_date: string | null
+          featured_image: string | null
+          id: string
+          location: string
+          published: boolean
+          title_en: string
+          title_hi: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          description_en?: string
+          description_hi?: string
+          event_date?: string | null
+          featured_image?: string | null
+          id?: string
+          location?: string
+          published?: boolean
+          title_en: string
+          title_hi: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description_en?: string
+          description_hi?: string
+          event_date?: string | null
+          featured_image?: string | null
+          id?: string
+          location?: string
+          published?: boolean
+          title_en?: string
+          title_hi?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      gallery: {
+        Row: {
+          alt_text_en: string
+          alt_text_hi: string
+          category: string
+          created_at: string
+          description_en: string
+          description_hi: string
+          display_order: number
+          event_date: string | null
+          id: string
+          image_url: string | null
+          media_type: string
+          published: boolean
+          title_en: string
+          title_hi: string
+          updated_at: string
+          video_url: string | null
+        }
+        Insert: {
+          alt_text_en?: string
+          alt_text_hi?: string
+          category: string
+          created_at?: string
+          description_en?: string
+          description_hi?: string
+          display_order?: number
+          event_date?: string | null
+          id?: string
+          image_url?: string | null
+          media_type?: string
+          published?: boolean
+          title_en?: string
+          title_hi?: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Update: {
+          alt_text_en?: string
+          alt_text_hi?: string
+          category?: string
+          created_at?: string
+          description_en?: string
+          description_hi?: string
+          display_order?: number
+          event_date?: string | null
+          id?: string
+          image_url?: string | null
+          media_type?: string
+          published?: boolean
+          title_en?: string
+          title_hi?: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Relationships: []
+      }
+      initiatives: {
+        Row: {
+          category: string
+          created_at: string
+          description_en: string
+          description_hi: string
+          display_order: number
+          id: string
+          image_url: string | null
+          published: boolean
+          title_en: string
+          title_hi: string
+          updated_at: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          description_en?: string
+          description_hi?: string
+          display_order?: number
+          id?: string
+          image_url?: string | null
+          published?: boolean
+          title_en: string
+          title_hi: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description_en?: string
+          description_hi?: string
+          display_order?: number
+          id?: string
+          image_url?: string | null
+          published?: boolean
+          title_en?: string
+          title_hi?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      news: {
+        Row: {
+          author: string
+          category: string
+          content_en: string
+          content_hi: string
+          created_at: string
+          excerpt_en: string
+          excerpt_hi: string
+          featured_image: string | null
+          id: string
+          language: string
+          published_at: string | null
+          seo_description_en: string
+          seo_description_hi: string
+          seo_title_en: string
+          seo_title_hi: string
+          slug: string
+          status: string
+          title_en: string
+          title_hi: string
+          updated_at: string
+        }
+        Insert: {
+          author?: string
+          category: string
+          content_en?: string
+          content_hi?: string
+          created_at?: string
+          excerpt_en?: string
+          excerpt_hi?: string
+          featured_image?: string | null
+          id?: string
+          language?: string
+          published_at?: string | null
+          seo_description_en?: string
+          seo_description_hi?: string
+          seo_title_en?: string
+          seo_title_hi?: string
+          slug: string
+          status?: string
+          title_en: string
+          title_hi: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string
+          category?: string
+          content_en?: string
+          content_hi?: string
+          created_at?: string
+          excerpt_en?: string
+          excerpt_hi?: string
+          featured_image?: string | null
+          id?: string
+          language?: string
+          published_at?: string | null
+          seo_description_en?: string
+          seo_description_hi?: string
+          seo_title_en?: string
+          seo_title_hi?: string
+          slug?: string
+          status?: string
+          title_en?: string
+          title_hi?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      public_statements: {
+        Row: {
+          content_en: string
+          content_hi: string
+          id: string
+          published: boolean
+          published_at: string | null
+          title_en: string
+          title_hi: string
+          updated_at: string
+        }
+        Insert: {
+          content_en: string
+          content_hi: string
+          id?: string
+          published?: boolean
+          published_at?: string | null
+          title_en?: string
+          title_hi?: string
+          updated_at?: string
+        }
+        Update: {
+          content_en?: string
+          content_hi?: string
+          id?: string
+          published?: boolean
+          published_at?: string | null
+          title_en?: string
+          title_hi?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      timeline: {
+        Row: {
+          created_at: string
+          description_en: string
+          description_hi: string
+          display_order: number
+          id: string
+          image_url: string | null
+          published: boolean
+          title_en: string
+          title_hi: string
+          updated_at: string
+          year: string
+        }
+        Insert: {
+          created_at?: string
+          description_en?: string
+          description_hi?: string
+          display_order?: number
+          id?: string
+          image_url?: string | null
+          published?: boolean
+          title_en: string
+          title_hi: string
+          updated_at?: string
+          year: string
+        }
+        Update: {
+          created_at?: string
+          description_en?: string
+          description_hi?: string
+          display_order?: number
+          id?: string
+          image_url?: string | null
+          published?: boolean
+          title_en?: string
+          title_hi?: string
+          updated_at?: string
+          year?: string
+        }
+        Relationships: []
+      }
+      website_settings: {
+        Row: {
+          is_public: boolean
+          setting_key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          is_public?: boolean
+          setting_key: string
+          updated_at?: string
+          value?: Json
+        }
+        Update: {
+          is_public?: boolean
+          setting_key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

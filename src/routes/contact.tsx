@@ -1,8 +1,14 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { textFor, useLocale } from "@/components/locale-provider";
 import { PageIntro, SiteFrame } from "@/components/site-frame";
+import { supabase } from "@/integrations/supabase/client";
+import { enquirySchema } from "@/lib/contact-validation";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({ meta: [
@@ -18,7 +24,43 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const { locale } = useLocale();
+  const [values, setValues] = useState({ name: "", phone: "", email: "", subject: "", message: "", website: "" });
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const detail = textFor(locale, "आधिकारिक विवरण की पुष्टि के बाद प्रकाशित होगा।", "Official details will be published after confirmation.");
+
+  const submitEnquiry = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (values.website.trim()) {
+      setStatus("success");
+      return;
+    }
+    const parsed = enquirySchema.safeParse(values);
+    if (!parsed.success) {
+      setStatus("error");
+      return;
+    }
+    setStatus("sending");
+    const { error } = await supabase.from("contact_submissions").insert({
+      name: parsed.data.name,
+      phone: parsed.data.phone,
+      email: parsed.data.email || null,
+      subject: parsed.data.subject,
+      message: parsed.data.message,
+      website: "",
+    });
+    if (error) {
+      setStatus("error");
+      return;
+    }
+    setValues({ name: "", phone: "", email: "", subject: "", message: "", website: "" });
+    setStatus("success");
+  };
+
+  const update = (key: keyof typeof values, value: string) => {
+    setValues((current) => ({ ...current, [key]: value }));
+    if (status !== "idle") setStatus("idle");
+  };
+
   return (
     <SiteFrame>
       <PageIntro eyebrow={textFor(locale, "जनसंवाद", "Public Dialogue")} title={textFor(locale, "आपकी बात, हमारा संवाद।", "Your voice. A conversation that matters.")}
@@ -36,14 +78,37 @@ function ContactPage() {
         </div>
         <div className="border-y border-border py-8 lg:border-l lg:border-y-0 lg:py-3 lg:pl-10">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary">{textFor(locale, "संदेश", "Enquiries")}</p>
-          <h2 className="font-hindi text-2xl font-bold">{textFor(locale, "संपर्क माध्यम तैयार किया जा रहा है", "The enquiry form is being prepared")}</h2>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{textFor(locale, "जनता के संदेश सुरक्षित रूप से स्वीकार किए जा सकें, इसके लिए आधिकारिक संपर्क विवरण और संदेश सुविधा की पुष्टि के बाद यह फॉर्म उपलब्ध होगा।", "This form will open after official contact details and secure message handling are confirmed.")}</p>
-          <div className="mt-6 flex items-center gap-2 border-l-2 border-primary pl-4 text-sm text-muted-foreground">
-            <span>{textFor(locale, "तब तक, कृपया नवीनतम आधिकारिक जानकारी देखें।", "In the meantime, please see the latest official information.")}</span>
-          </div>
-          <Button asChild variant="outline" className="mt-6 gap-2">
-            <Link to="/news">{textFor(locale, "समाचार कक्ष देखें", "Visit the newsroom")}<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
-          </Button>
+          <h2 className="font-hindi text-2xl font-bold">{textFor(locale, "अपना संदेश भेजें", "Send an enquiry")}</h2>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{textFor(locale, "कृपया केवल जनहित से जुड़े संदेश भेजें। नागरिकों की निजी जानकारी संदेश में साझा न करें।", "Please send public-interest enquiries only. Do not include private information about other people.")}</p>
+          <form onSubmit={submitEnquiry} className="mt-7 space-y-5" noValidate>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <FormField id="contact-name" label={textFor(locale, "पूरा नाम", "Full name")}>
+                <Input id="contact-name" autoComplete="name" required maxLength={120} value={values.name} onChange={(event) => update("name", event.currentTarget.value)} />
+              </FormField>
+              <FormField id="contact-phone" label={textFor(locale, "फोन नंबर", "Phone number")}>
+                <Input id="contact-phone" autoComplete="tel" type="tel" required maxLength={20} value={values.phone} onChange={(event) => update("phone", event.currentTarget.value)} />
+              </FormField>
+            </div>
+            <FormField id="contact-email" label={textFor(locale, "ईमेल (वैकल्पिक)", "Email address (optional)")}>
+              <Input id="contact-email" autoComplete="email" type="email" maxLength={254} value={values.email} onChange={(event) => update("email", event.currentTarget.value)} />
+            </FormField>
+            <FormField id="contact-subject" label={textFor(locale, "विषय", "Subject")}>
+              <Input id="contact-subject" required minLength={3} maxLength={120} value={values.subject} onChange={(event) => update("subject", event.currentTarget.value)} />
+            </FormField>
+            <FormField id="contact-message" label={textFor(locale, "संदेश", "Message")}>
+              <Textarea id="contact-message" required minLength={10} maxLength={3000} rows={5} value={values.message} onChange={(event) => update("message", event.currentTarget.value)} />
+            </FormField>
+            <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+              <label htmlFor="contact-website">Website</label>
+              <input id="contact-website" tabIndex={-1} autoComplete="off" value={values.website} onChange={(event) => update("website", event.currentTarget.value)} />
+            </div>
+            {status === "success" && <p role="status" className="border-l-2 border-primary pl-3 text-sm text-foreground">{textFor(locale, "आपका संदेश भेज दिया गया है। धन्यवाद।", "Your message has been received. Thank you.")}</p>}
+            {status === "error" && <p role="alert" className="border-l-2 border-destructive pl-3 text-sm text-destructive">{textFor(locale, "संदेश नहीं भेजा जा सका। कृपया जानकारी जाँचें या कुछ देर बाद प्रयास करें।", "We could not send your message. Check the details or try again later.")}</p>}
+            <Button type="submit" disabled={status === "sending"} className="gap-2">
+              {status === "sending" ? textFor(locale, "भेजा जा रहा है…", "Sending…") : textFor(locale, "संदेश भेजें", "Send message")}
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+            </Button>
+          </form>
         </div>
       </section>
     </SiteFrame>
@@ -57,4 +122,8 @@ function ContactDetail({ icon: Icon, title, value }: { icon: typeof MapPin; titl
       <div><p className="text-sm font-semibold">{title}</p><p className="mt-1 text-sm leading-6 text-muted-foreground">{value}</p></div>
     </div>
   );
+}
+
+function FormField({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  return <div className="space-y-2"><Label htmlFor={id}>{label}</Label>{children}</div>;
 }

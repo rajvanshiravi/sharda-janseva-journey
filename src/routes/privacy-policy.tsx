@@ -29,7 +29,7 @@ function PrivacyPage() {
         description={textFor(locale, "इस वेबसाइट पर साझा की गई जानकारी और संदेशों के प्रबंधन के बारे में।", "How information and messages shared on this website are handled.")} />
       <section className="site-container max-w-4xl py-10 sm:py-14 lg:py-16">
         <p className="border-l-2 border-primary pl-4 text-sm leading-6 text-muted-foreground">
-          {textFor(locale, "संपर्क फॉर्म अभी सक्रिय नहीं है; सक्रिय होने पर इस नीति को लागू व्यवस्था के अनुसार अद्यतन किया जाएगा।", "The contact form is not active yet; this policy will be updated to reflect its implementation when enabled.")}
+          {textFor(locale, "संपर्क फॉर्म के माध्यम से भेजे गए संदेश निजी रखे जाते हैं और सार्वजनिक रूप से प्रकाशित नहीं किए जाएँगे।", "Messages submitted through the contact form are kept private and will not be published publicly.")}
         </p>
         <div className="mt-6">
           {privacySections.map((section, index) => (

@@ -2,8 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, GraduationCap, HeartHandshake, Landmark, Megaphone, UsersRound } from "lucide-react";
 import { textFor, useLocale } from "@/components/locale-provider";
 import { PageIntro, SiteFrame } from "@/components/site-frame";
+import { publicInitiativesQuery } from "@/lib/public-content";
 
 export const Route = createFileRoute("/public-service")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(publicInitiativesQuery),
   head: () => ({ meta: [
     { title: "Public Service | Sharda Raj" },
     { name: "description", content: "Explore the public-interest themes that shape Sharda Raj's platform for dialogue and engagement." },
@@ -25,6 +27,7 @@ const themes = [
 
 function PublicServicePage() {
   const { locale } = useLocale();
+  const initiatives = Route.useLoaderData();
   return (
     <SiteFrame>
       <PageIntro eyebrow={textFor(locale, "जनहित के विषय", "Public Interest")}
@@ -52,6 +55,20 @@ function PublicServicePage() {
         <p className="mt-6 border-l-2 border-primary pl-4 text-sm leading-6 text-muted-foreground">
           {textFor(locale, "यहाँ विषयगत परिचय दिया गया है; किसी परियोजना या उपलब्धि का दावा नहीं किया जा रहा।", "These are thematic areas; no specific project or achievement is being claimed.")}
         </p>
+        {initiatives.length > 0 && (
+          <div className="mt-12 border-t border-border pt-8">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-primary">{textFor(locale, "प्रकाशित सामग्री", "Published material")}</p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {initiatives.map((item) => (
+                <article key={item.id} className="border border-border p-5">
+                  {item.image_url && <img src={item.image_url} alt={textFor(locale, item.title_hi, item.title_en)} loading="lazy" className="mb-4 aspect-[16/9] w-full object-cover" />}
+                  <h3 className="font-hindi text-xl font-bold">{textFor(locale, item.title_hi, item.title_en)}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{textFor(locale, item.description_hi, item.description_en)}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
     </SiteFrame>
   );
