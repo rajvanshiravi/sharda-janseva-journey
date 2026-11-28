@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep public content in TanStack Start file-based routes and share bilingual navigation, locale state, and page framing through reusable React modules; the fixed project stack does not use React Router or React Helmet.
+- Keep each public route's SEO metadata in its own TanStack `head()` so language-aware pages remain shareable and crawlable.
