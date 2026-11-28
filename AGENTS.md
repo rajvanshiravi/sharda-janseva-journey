@@ -33,3 +33,4 @@ use the editor.
 
 - Keep public content in TanStack Start file-based routes and share bilingual navigation, locale state, and page framing through reusable React modules; the fixed project stack does not use React Router or React Helmet.
 - Keep each public route's SEO metadata in its own TanStack `head()` so language-aware pages remain shareable and crawlable.
+- Store the public leader biography as site content, never as a sign-in profile; keep administrator roles in a separate `user_roles` table so authorization cannot be edited as profile data.

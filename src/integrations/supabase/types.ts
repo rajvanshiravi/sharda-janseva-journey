@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_allowlist: {
+        Row: {
+          created_at: string
+          email: string
+          enabled: boolean
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          enabled?: boolean
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          enabled?: boolean
+        }
+        Relationships: []
+      }
       contact_rate_limits: {
         Row: {
           client_hash: string
@@ -281,6 +299,96 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          biography_en: string
+          biography_hi: string
+          contact_email: string | null
+          contact_phone: string | null
+          early_life_en: string
+          early_life_hi: string
+          education: string | null
+          education_en: string
+          education_hi: string
+          id: string
+          institutional_experience_en: string
+          institutional_experience_hi: string
+          name_en: string
+          name_hi: string
+          office_address: string | null
+          profile_image: string | null
+          profile_key: string
+          public_designations: string[]
+          public_life_entry_en: string
+          public_life_entry_hi: string
+          published: boolean
+          social_engagement_en: string
+          social_engagement_hi: string
+          social_links: Json
+          updated_at: string
+          vision_en: string
+          vision_hi: string
+        }
+        Insert: {
+          biography_en?: string
+          biography_hi?: string
+          contact_email?: string | null
+          contact_phone?: string | null
+          early_life_en?: string
+          early_life_hi?: string
+          education?: string | null
+          education_en?: string
+          education_hi?: string
+          id?: string
+          institutional_experience_en?: string
+          institutional_experience_hi?: string
+          name_en?: string
+          name_hi?: string
+          office_address?: string | null
+          profile_image?: string | null
+          profile_key?: string
+          public_designations?: string[]
+          public_life_entry_en?: string
+          public_life_entry_hi?: string
+          published?: boolean
+          social_engagement_en?: string
+          social_engagement_hi?: string
+          social_links?: Json
+          updated_at?: string
+          vision_en?: string
+          vision_hi?: string
+        }
+        Update: {
+          biography_en?: string
+          biography_hi?: string
+          contact_email?: string | null
+          contact_phone?: string | null
+          early_life_en?: string
+          early_life_hi?: string
+          education?: string | null
+          education_en?: string
+          education_hi?: string
+          id?: string
+          institutional_experience_en?: string
+          institutional_experience_hi?: string
+          name_en?: string
+          name_hi?: string
+          office_address?: string | null
+          profile_image?: string | null
+          profile_key?: string
+          public_designations?: string[]
+          public_life_entry_en?: string
+          public_life_entry_hi?: string
+          published?: boolean
+          social_engagement_en?: string
+          social_engagement_hi?: string
+          social_links?: Json
+          updated_at?: string
+          vision_en?: string
+          vision_hi?: string
+        }
+        Relationships: []
+      }
       public_statements: {
         Row: {
           content_en: string
@@ -356,6 +464,24 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       website_settings: {
         Row: {
           is_public: boolean
@@ -382,10 +508,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -512,6 +644,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const
