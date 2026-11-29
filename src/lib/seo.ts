@@ -23,6 +23,19 @@ export const DEFAULT_KEYWORDS = [
   "Lakhimpur Kheri",
   "Social Justice India",
   "Public Leadership Uttar Pradesh",
+  "shardaraj",
+  "sharda",
+  "powayan",
+  "134",
+  "134 powayan",
+  "134 पुवायाँ",
+  "shahjahanpur",
+  "vidhansabha",
+  "134 vidhansabha",
+  "powayan vidhansabha",
+  "mla",
+  "shardaraj mla",
+  "sharda raj mla",
 ];
 
 export const PERSON_JSON_LD = {
