@@ -134,16 +134,16 @@ function ContactPage() {
               title={textFor(locale, "आधिकारिक फोन", "Official phone")}
               value={detail}
             />
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center gap-4 pt-2">
               <a
                 href="https://www.facebook.com/shardarajpasi"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={textFor(locale, "फेसबुक: shardarajpasi", "Facebook: shardarajpasi")}
                 title={textFor(locale, "फेसबुक: shardarajpasi", "Facebook: shardarajpasi")}
-                className="inline-flex size-10 items-center justify-center rounded-sm border border-border text-primary transition-colors hover:border-primary hover:bg-primary/5"
+                className="inline-flex items-center justify-center text-primary transition-opacity hover:opacity-75"
               >
-                <Facebook aria-hidden="true" className="size-4" strokeWidth={1.7} />
+                <Facebook aria-hidden="true" className="size-5" strokeWidth={1.7} />
               </a>
               <a
                 href="https://www.instagram.com/shardarajofficial"
@@ -159,9 +159,9 @@ function ContactPage() {
                   "इंस्टाग्राम: shardarajofficial",
                   "Instagram: shardarajofficial",
                 )}
-                className="inline-flex size-10 items-center justify-center rounded-sm border border-border text-primary transition-colors hover:border-primary hover:bg-primary/5"
+                className="inline-flex items-center justify-center text-primary transition-opacity hover:opacity-75"
               >
-                <Instagram aria-hidden="true" className="size-4" strokeWidth={1.7} />
+                <Instagram aria-hidden="true" className="size-5" strokeWidth={1.7} />
               </a>
             </div>
           </div>

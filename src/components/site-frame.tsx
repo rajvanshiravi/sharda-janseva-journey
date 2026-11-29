@@ -179,22 +179,22 @@ function SiteFooter() {
               "Village Baniyani, P.O. Jewan, Powayan, Shahjahanpur, Uttar Pradesh 242401",
             )}
           </p>
-          <div className="mt-4 flex items-center gap-3">
+          <div className="mt-4 flex items-center gap-4">
             <a
               href="https://www.facebook.com/shardarajpasi"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex size-9 items-center justify-center rounded-sm border border-background/20 opacity-85 transition-all hover:border-background/60 hover:opacity-100"
+              className="inline-flex items-center justify-center opacity-80 transition-opacity hover:opacity-100"
               aria-label={textFor(locale, "फेसबुक: shardarajpasi", "Facebook: shardarajpasi")}
               title={textFor(locale, "फेसबुक: shardarajpasi", "Facebook: shardarajpasi")}
             >
-              <Facebook aria-hidden="true" className="size-4" />
+              <Facebook aria-hidden="true" className="size-5" />
             </a>
             <a
               href="https://www.instagram.com/shardarajofficial"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex size-9 items-center justify-center rounded-sm border border-background/20 opacity-85 transition-all hover:border-background/60 hover:opacity-100"
+              className="inline-flex items-center justify-center opacity-80 transition-opacity hover:opacity-100"
               aria-label={textFor(
                 locale,
                 "इंस्टाग्राम: shardarajofficial",
@@ -202,7 +202,7 @@ function SiteFooter() {
               )}
               title={textFor(locale, "इंस्टाग्राम: shardarajofficial", "Instagram: shardarajofficial")}
             >
-              <Instagram aria-hidden="true" className="size-4" />
+              <Instagram aria-hidden="true" className="size-5" />
             </a>
           </div>
         </div>
