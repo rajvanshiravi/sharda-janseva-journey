@@ -84,7 +84,12 @@ export const PERSON_JSON_LD = {
     postalCode: "242401",
     addressCountry: "IN",
   },
-  sameAs: ["https://www.facebook.com/shardarajpasi", "https://www.instagram.com/shardarajofficial"],
+  sameAs: [
+    "https://www.facebook.com/shardarajpasi",
+    "https://www.instagram.com/shardarajofficial",
+    "https://medium.com/@shardaraj",
+    "https://www.quora.com/profile/Sharda-Raj-2",
+  ],
 };
 
 export const BOOK_JSON_LD = {

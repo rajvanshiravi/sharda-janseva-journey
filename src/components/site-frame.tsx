@@ -204,6 +204,26 @@ function SiteFooter() {
             >
               <Instagram aria-hidden="true" className="size-5" />
             </a>
+            <a
+              href="https://medium.com/@shardaraj"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center opacity-80 transition-opacity hover:opacity-100"
+              aria-label={textFor(locale, "मीडियम: @shardaraj", "Medium: @shardaraj")}
+              title={textFor(locale, "मीडियम: @shardaraj", "Medium: @shardaraj")}
+            >
+              <MediumIcon className="size-5" />
+            </a>
+            <a
+              href="https://www.quora.com/profile/Sharda-Raj-2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center opacity-80 transition-opacity hover:opacity-100"
+              aria-label={textFor(locale, "क्वोरा: शारदा राज", "Quora: Sharda Raj")}
+              title={textFor(locale, "क्वोरा: शारदा राज", "Quora: Sharda Raj")}
+            >
+              <QuoraIcon className="size-5" />
+            </a>
           </div>
         </div>
       </div>
@@ -365,5 +385,33 @@ export function TextLink({
         className="size-4 transition-transform group-hover:translate-x-1"
       />
     </Link>
+  );
+}
+
+function MediumIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <circle cx="6.5" cy="12" r="5.5" />
+      <ellipse cx="16" cy="12" rx="2.75" ry="5.1" />
+      <ellipse cx="21.5" cy="12" rx="1.15" ry="4.6" />
+    </svg>
+  );
+}
+
+function QuoraIcon({ className = "size-5" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <circle cx="11.5" cy="11" r="7.2" />
+      <path d="M11.2 14.2c1.8 0 2.7 1.3 3.7 3.2.8 1.5 1.8 2.4 3.2 2.4.9 0 1.6-.4 2.1-1.1" />
+    </svg>
   );
 }
