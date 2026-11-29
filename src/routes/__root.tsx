@@ -82,21 +82,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sharda Raj | Public Leadership" },
-      { name: "description", content: "The official public leadership website of Sharda Raj." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Sharda Raj | Public Leadership" },
+      { title: "Sharda Raj | Author & Public Leadership" },
+      {
+        name: "description",
+        content: "The official website of Sharda Raj — author and public leader.",
+      },
+      { name: "author", content: "Sharda Raj" },
+      { property: "og:title", content: "Sharda Raj | Author & Public Leadership" },
       { property: "og:description", content: "Public service, social justice and public welfare." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap",
       },
       {
         rel: "stylesheet",

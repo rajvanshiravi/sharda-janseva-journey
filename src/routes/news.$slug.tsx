@@ -1,26 +1,38 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Check, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { textFor, useLocale } from "@/components/locale-provider";
 import { EditorialEmpty, SiteFrame } from "@/components/site-frame";
 import { publicArticleQuery } from "@/lib/public-content";
 
 export const Route = createFileRoute("/news/$slug")({
-  loader: ({ context, params }) => context.queryClient.ensureQueryData(publicArticleQuery(params.slug)),
+  loader: ({ context, params }) =>
+    context.queryClient.ensureQueryData(publicArticleQuery(params.slug)),
   head: ({ params, loaderData }) => {
-    const articleTitle = loaderData?.seo_title_en || loaderData?.title_en || params.slug.replaceAll("-", " ");
-    const articleDescription = loaderData?.seo_description_en || loaderData?.excerpt_en || "Official newsroom article from Sharda Raj.";
+    const articleTitle =
+      loaderData?.seo_title_en || loaderData?.title_en || params.slug.replaceAll("-", " ");
+    const articleDescription =
+      loaderData?.seo_description_en ||
+      loaderData?.excerpt_en ||
+      "Official newsroom article from Sharda Raj.";
     const image = loaderData?.featured_image;
-    return { meta: [
-      { title: `${articleTitle} | Sharda Raj Newsroom` },
-      { name: "description", content: articleDescription },
-      { property: "og:title", content: `${articleTitle} | Sharda Raj Newsroom` },
-      { property: "og:description", content: articleDescription },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
-      ...(image?.startsWith("https://") ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
-    ] };
+    return {
+      meta: [
+        { title: `${articleTitle} | Sharda Raj Newsroom` },
+        { name: "description", content: articleDescription },
+        { property: "og:title", content: `${articleTitle} | Sharda Raj Newsroom` },
+        { property: "og:description", content: articleDescription },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(image?.startsWith("https://")
+          ? [
+              { property: "og:image", content: image },
+              { name: "twitter:image", content: image },
+            ]
+          : []),
+      ],
+    };
   },
   component: NewsArticlePage,
 });
@@ -43,30 +55,91 @@ function NewsArticlePage() {
     <SiteFrame>
       <section className="site-container max-w-4xl py-10 sm:py-14 lg:py-20">
         <Button asChild variant="ghost" className="mb-8 gap-2 px-0">
-          <Link to="/news"><ArrowLeft aria-hidden="true" className="size-4" />{textFor(locale, "समाचार कक्ष पर लौटें", "Back to newsroom")}</Link>
+          <Link to="/news">
+            <ArrowLeft aria-hidden="true" className="size-4" />
+            {textFor(locale, "समाचार कक्ष पर लौटें", "Back to newsroom")}
+          </Link>
         </Button>
         {article ? (
           <article>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-primary">{article.category.replaceAll("-", " ")}</p>
-            <h1 className="font-hindi text-4xl font-bold leading-tight sm:text-5xl">{textFor(locale, article.title_hi, article.title_en)}</h1>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+              {article.category === "press-releases"
+                ? textFor(locale, "प्रेस विज्ञप्ति", "Press release")
+                : article.category === "public-statements"
+                  ? textFor(locale, "सार्वजनिक वक्तव्य", "Public statement")
+                  : article.category.replaceAll("-", " ")}
+            </p>
+            <h1 className="font-hindi text-4xl font-bold leading-tight sm:text-5xl">
+              {textFor(locale, article.title_hi, article.title_en)}
+            </h1>
             <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              {article.published_at && <time dateTime={article.published_at}>{new Date(article.published_at).toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric" })}</time>}
+              {article.published_at && (
+                <time dateTime={article.published_at}>
+                  {new Date(article.published_at).toLocaleDateString(
+                    locale === "hi" ? "hi-IN" : "en-IN",
+                    { day: "numeric", month: "long", year: "numeric" },
+                  )}
+                </time>
+              )}
               <span>{article.author}</span>
-              <Button type="button" size="sm" variant="outline" onClick={copyLink}>{copied ? textFor(locale, "लिंक कॉपी हुआ", "Link copied") : textFor(locale, "लेख साझा करें", "Share article")}</Button>
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                onClick={copyLink}
+                aria-label={
+                  copied
+                    ? textFor(locale, "लिंक कॉपी हुआ", "Link copied")
+                    : textFor(locale, "लेख साझा करें", "Share article")
+                }
+                title={
+                  copied
+                    ? textFor(locale, "लिंक कॉपी हुआ", "Link copied")
+                    : textFor(locale, "लेख साझा करें", "Share article")
+                }
+              >
+                {copied ? (
+                  <Check aria-hidden="true" className="size-4 text-primary" />
+                ) : (
+                  <Share2 aria-hidden="true" className="size-4" />
+                )}
+              </Button>
             </div>
-            <p className="mt-7 border-l-2 border-primary pl-5 font-hindi text-lg leading-8 text-muted-foreground">{textFor(locale, article.excerpt_hi, article.excerpt_en)}</p>
-            {article.featured_image && <img src={article.featured_image} alt={textFor(locale, article.title_hi, article.title_en)} className="mt-9 aspect-[16/9] w-full object-cover" />}
+            <p className="mt-7 border-l-2 border-primary pl-5 font-hindi text-lg leading-8 text-muted-foreground">
+              {textFor(locale, article.excerpt_hi, article.excerpt_en)}
+            </p>
+            {article.featured_image && (
+              <img
+                src={article.featured_image}
+                alt={textFor(locale, article.title_hi, article.title_en)}
+                className="mt-9 aspect-[16/9] w-full object-cover"
+              />
+            )}
             <div className="prose prose-neutral mt-9 max-w-none whitespace-pre-wrap font-hindi text-base leading-8 text-foreground">
               {textFor(locale, article.content_hi, article.content_en)}
             </div>
           </article>
         ) : (
           <>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-primary">{textFor(locale, "समाचार कक्ष", "Newsroom")}</p>
-            <h1 className="font-hindi text-4xl font-bold leading-tight sm:text-5xl">{textFor(locale, "यह लेख उपलब्ध नहीं है", "This article is not available")}</h1>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+              {textFor(locale, "समाचार कक्ष", "Newsroom")}
+            </p>
+            <h1 className="font-hindi text-4xl font-bold leading-tight sm:text-5xl">
+              {textFor(locale, "यह लेख उपलब्ध नहीं है", "This article is not available")}
+            </h1>
             <div className="mt-8">
-              <EditorialEmpty title={textFor(locale, "कोई प्रकाशित लेख इस पते से मेल नहीं खाता", "No published article matches this address")}
-                description={textFor(locale, "केवल प्रकाशित लेख उपलब्ध होते हैं। कृपया समाचार कक्ष में नवीनतम सत्यापित अपडेट देखें।", "Only published articles are available. Visit the newsroom for the latest verified updates.")} />
+              <EditorialEmpty
+                title={textFor(
+                  locale,
+                  "कोई प्रकाशित लेख इस पते से मेल नहीं खाता",
+                  "No published article matches this address",
+                )}
+                description={textFor(
+                  locale,
+                  "केवल प्रकाशित लेख उपलब्ध होते हैं। कृपया समाचार कक्ष में नवीनतम सत्यापित अपडेट देखें।",
+                  "Only published articles are available. Visit the newsroom for the latest verified updates.",
+                )}
+              />
             </div>
           </>
         )}
