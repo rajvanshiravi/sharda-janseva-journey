@@ -9,25 +9,23 @@ import { textFor, useLocale } from "@/components/locale-provider";
 import { PageIntro, SiteFrame } from "@/components/site-frame";
 import { supabase } from "@/integrations/supabase/client";
 import { enquirySchema } from "@/lib/contact-validation";
+import { buildPageHead, canonicalUrl, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact | Sharda Raj" },
-      {
-        name: "description",
-        content:
-          "Contact the official office of Sharda Raj for public-interest questions, suggestions and dialogue.",
+  head: () =>
+    buildPageHead({
+      title: "Contact Official Office | Sharda Raj",
+      description:
+        "Contact the official office of Sharda Raj in Powayan, Shahjahanpur, Uttar Pradesh or email contact@shardaraj.in for public-interest questions, suggestions and dialogue.",
+      path: "/contact",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        url: canonicalUrl("/contact"),
+        name: "Contact Official Office | Sharda Raj",
+        mainEntity: { "@id": `${SITE_URL}/#person` },
       },
-      { property: "og:title", content: "Contact | Sharda Raj" },
-      {
-        property: "og:description",
-        content: "Official contact information for public-interest questions and dialogue.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+    }),
   component: ContactPage,
 });
 

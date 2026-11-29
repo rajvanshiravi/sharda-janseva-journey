@@ -3,17 +3,17 @@ import { ArrowUpRight, GraduationCap, HeartHandshake, Landmark, Megaphone, Users
 import { textFor, useLocale } from "@/components/locale-provider";
 import { PageIntro, SiteFrame } from "@/components/site-frame";
 import { publicInitiativesQuery } from "@/lib/public-content";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/public-service")({
   loader: ({ context }) => context.queryClient.ensureQueryData(publicInitiativesQuery),
-  head: () => ({ meta: [
-    { title: "Public Service | Sharda Raj" },
-    { name: "description", content: "Explore the public-interest themes that shape Sharda Raj's platform for dialogue and engagement." },
-    { property: "og:title", content: "Public Service | Sharda Raj" },
-    { property: "og:description", content: "Social justice, women's empowerment, education, welfare and community engagement." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  head: () =>
+    buildPageHead({
+      title: "Areas of Public Service & Social Justice | Sharda Raj",
+      description:
+        "Explore Sharda Raj's core areas of public service: social justice, women's empowerment, education and awareness, public welfare, and community engagement across Uttar Pradesh.",
+      path: "/public-service",
+    }),
   component: PublicServicePage,
 });
 

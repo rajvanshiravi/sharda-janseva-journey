@@ -6,26 +6,17 @@ import { Input } from "@/components/ui/input";
 import { textFor, useLocale } from "@/components/locale-provider";
 import { EditorialEmpty, PageIntro, SiteFrame } from "@/components/site-frame";
 import { publicNewsQuery } from "@/lib/public-content";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/news/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(publicNewsQuery),
-  head: () => ({
-    meta: [
-      { title: "Newsroom | Sharda Raj" },
-      {
-        name: "description",
-        content:
-          "Official statements, press releases, news coverage, events and announcements from Sharda Raj.",
-      },
-      { property: "og:title", content: "Newsroom | Sharda Raj" },
-      {
-        property: "og:description",
-        content: "Verified updates and official statements from Sharda Raj.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Newsroom — Press Releases & Statements | Sharda Raj",
+      description:
+        "Read official press releases, public statements, announcements and commentary from Sharda Raj on social justice, constitutional equality and public welfare.",
+      path: "/news",
+    }),
   component: NewsroomPage,
 });
 

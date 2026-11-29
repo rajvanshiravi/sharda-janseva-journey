@@ -2,25 +2,24 @@ import { createFileRoute } from "@tanstack/react-router";
 import { textFor, useLocale } from "@/components/locale-provider";
 import { AuthorPortrait, PageIntro, SiteFrame } from "@/components/site-frame";
 import { BookShowcase } from "@/components/book-showcase";
+import { buildPageHead, canonicalUrl, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Sharda Raj | Official Biography" },
-      {
-        name: "description",
-        content:
-          "An official biography of Sharda Raj, author of Antah Salila: Samajik Nyay Se PDA Tak, with verified background, education and public-life details.",
+  head: () =>
+    buildPageHead({
+      title: "About Sharda Raj | Official Biography & Book",
+      description:
+        "Official biography of Sharda Raj — born in Powayan, Shahjahanpur, Political Science graduate from Rohilkhand University, former UP SC/ST Commission Member and author of Antah Salila.",
+      path: "/about",
+      ogType: "profile",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        url: canonicalUrl("/about"),
+        name: "About Sharda Raj | Official Biography",
+        mainEntity: { "@id": `${SITE_URL}/#person` },
       },
-      { property: "og:title", content: "About Sharda Raj | Official Biography" },
-      {
-        property: "og:description",
-        content: "Verified background, literary work and public-life information about Sharda Raj.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+    }),
   component: AboutPage,
 });
 

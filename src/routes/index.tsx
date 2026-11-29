@@ -11,23 +11,19 @@ import {
 } from "@/components/site-frame";
 import { BookShowcase } from "@/components/book-showcase";
 import { homepageContentQuery } from "@/lib/public-content";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(homepageContentQuery),
-  head: () => ({
-    meta: [
-      { title: "Sharda Raj | Author & Public Leadership" },
-      {
-        name: "description",
-        content:
-          "The official website of Sharda Raj — author of Antah Salila: Samajik Nyay Se PDA Tak, dedicated to public service, social justice and public welfare.",
-      },
-      { property: "og:title", content: "Sharda Raj | Author & Public Leadership" },
-      { property: "og:description", content: "Public Service • Social Justice • Public Welfare." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Sharda Raj | Author & Public Leadership — Uttar Pradesh",
+      description:
+        "Official website of Sharda Raj — author of Antah Salila: Samajik Nyay Se PDA Tak, former Member of the Uttar Pradesh SC/ST Commission, dedicated to social justice and public welfare.",
+      ogDescription:
+        "Official platform of Sharda Raj — Public Service, Social Justice and Public Welfare. Explore her journey, book Antah Salila, newsroom updates and dialogue.",
+      path: "/",
+    }),
   component: HomePage,
 });
 
