@@ -7,28 +7,25 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { textFor, useLocale } from "@/components/locale-provider";
 import { PageIntro, SiteFrame } from "@/components/site-frame";
-import { MediumIcon, QuoraIcon } from "@/components/social-icons";
 import { supabase } from "@/integrations/supabase/client";
 import { enquirySchema } from "@/lib/contact-validation";
+import { buildPageHead, canonicalUrl, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact | Sharda Raj" },
-      {
-        name: "description",
-        content:
-          "Contact the official office of Sharda Raj for public-interest questions, suggestions and dialogue.",
+  head: () =>
+    buildPageHead({
+      title: "Contact Official Office | Sharda Raj",
+      description:
+        "Contact the official office of Sharda Raj in Powayan, Shahjahanpur, Uttar Pradesh or email contact@shardaraj.in for public-interest questions, suggestions and dialogue.",
+      path: "/contact",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        url: canonicalUrl("/contact"),
+        name: "Contact Official Office | Sharda Raj",
+        mainEntity: { "@id": `${SITE_URL}/#person` },
       },
-      { property: "og:title", content: "Contact | Sharda Raj" },
-      {
-        property: "og:description",
-        content: "Official contact information for public-interest questions and dialogue.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+    }),
   component: ContactPage,
 });
 
@@ -135,16 +132,16 @@ function ContactPage() {
               title={textFor(locale, "आधिकारिक फोन", "Official phone")}
               value={detail}
             />
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center gap-4 pt-2">
               <a
                 href="https://www.facebook.com/shardarajpasi"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={textFor(locale, "फेसबुक: shardarajpasi", "Facebook: shardarajpasi")}
                 title={textFor(locale, "फेसबुक: shardarajpasi", "Facebook: shardarajpasi")}
-                className="inline-flex size-10 items-center justify-center rounded-sm border border-border text-primary transition-colors hover:border-primary hover:bg-primary/5"
+                className="inline-flex items-center justify-center text-primary transition-opacity hover:opacity-75"
               >
-                <Facebook aria-hidden="true" className="size-4" strokeWidth={1.7} />
+                <Facebook aria-hidden="true" className="size-5" strokeWidth={1.7} />
               </a>
               <a
                 href="https://www.instagram.com/shardarajofficial"
@@ -160,29 +157,9 @@ function ContactPage() {
                   "इंस्टाग्राम: shardarajofficial",
                   "Instagram: shardarajofficial",
                 )}
-                className="inline-flex size-10 items-center justify-center rounded-sm border border-border text-primary transition-colors hover:border-primary hover:bg-primary/5"
+                className="inline-flex items-center justify-center text-primary transition-opacity hover:opacity-75"
               >
-                <Instagram aria-hidden="true" className="size-4" strokeWidth={1.7} />
-              </a>
-              <a
-                href="https://medium.com/@shardaraj"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={textFor(locale, "मीडियम: shardaraj", "Medium: shardaraj")}
-                title={textFor(locale, "मीडियम: shardaraj", "Medium: shardaraj")}
-                className="inline-flex size-10 items-center justify-center rounded-sm border border-border text-primary transition-colors hover:border-primary hover:bg-primary/5"
-              >
-                <MediumIcon className="size-4" />
-              </a>
-              <a
-                href="https://www.quora.com/profile/Sharda-Raj-2"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={textFor(locale, "क्वोरा: Sharda Raj", "Quora: Sharda Raj")}
-                title={textFor(locale, "क्वोरा: Sharda Raj", "Quora: Sharda Raj")}
-                className="inline-flex size-10 items-center justify-center rounded-sm border border-border text-primary transition-colors hover:border-primary hover:bg-primary/5"
-              >
-                <QuoraIcon className="size-4" />
+                <Instagram aria-hidden="true" className="size-5" strokeWidth={1.7} />
               </a>
             </div>
           </div>

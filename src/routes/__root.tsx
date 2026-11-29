@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LocaleProvider } from "@/components/locale-provider";
+import { DEFAULT_KEYWORDS, ROOT_SCHEMA_GRAPH, SITE_NAME } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -76,22 +77,38 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
+    // Each content route, / included, sets its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#9e2a2b" },
       { title: "Sharda Raj | Author & Public Leadership" },
       {
         name: "description",
-        content: "The official website of Sharda Raj — author and public leader.",
+        content:
+          "Official website of Sharda Raj — author of Antah Salila: Samajik Nyay Se PDA Tak, dedicated to public service, social justice and public welfare.",
       },
-      { name: "author", content: "Sharda Raj" },
+      { name: "keywords", content: DEFAULT_KEYWORDS.join(", ") },
+      { name: "author", content: SITE_NAME },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:locale:alternate", content: "hi_IN" },
       { property: "og:title", content: "Sharda Raj | Author & Public Leadership" },
-      { property: "og:description", content: "Public service, social justice and public welfare." },
+      {
+        property: "og:description",
+        content:
+          "Official platform of Sharda Raj — author, former Member of the Uttar Pradesh SC/ST Commission, dedicated to public service and social justice.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Sharda Raj | Author & Public Leadership" },
+      {
+        name: "twitter:description",
+        content:
+          "Official platform of Sharda Raj — author, former Member of the Uttar Pradesh SC/ST Commission, dedicated to public service and social justice.",
+      },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -104,7 +121,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
+      { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
+      { rel: "icon", type: "image/png", sizes: "512x512", href: "/favicon.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(ROOT_SCHEMA_GRAPH),
+      },
     ],
   }),
   shellComponent: RootShell,

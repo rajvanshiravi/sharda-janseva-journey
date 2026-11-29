@@ -2,25 +2,24 @@ import { createFileRoute } from "@tanstack/react-router";
 import { textFor, useLocale } from "@/components/locale-provider";
 import { AuthorPortrait, PageIntro, SiteFrame } from "@/components/site-frame";
 import { BookShowcase } from "@/components/book-showcase";
+import { buildPageHead, canonicalUrl, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Sharda Raj | Official Biography" },
-      {
-        name: "description",
-        content:
-          "An official biography of Sharda Raj, author of Antah Salila: Samajik Nyay Se PDA Tak, with verified background, education and public-life details.",
+  head: () =>
+    buildPageHead({
+      title: "About Sharda Raj | Official Biography & Book",
+      description:
+        "Official biography of Sharda Raj — born in Powayan, Shahjahanpur, Political Science graduate from Rohilkhand University, former UP SC/ST Commission Member and author of Antah Salila.",
+      path: "/about",
+      ogType: "profile",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        url: canonicalUrl("/about"),
+        name: "About Sharda Raj | Official Biography",
+        mainEntity: { "@id": `${SITE_URL}/#person` },
       },
-      { property: "og:title", content: "About Sharda Raj | Official Biography" },
-      {
-        property: "og:description",
-        content: "Verified background, literary work and public-life information about Sharda Raj.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+    }),
   component: AboutPage,
 });
 
@@ -28,41 +27,45 @@ const biographySections = [
   {
     hi: "प्रारंभिक जीवन और पृष्ठभूमि",
     en: "Early Life & Background",
-    bodyHi: "इस अनुभाग में पुष्टि किए गए पारिवारिक और सामाजिक संदर्भ प्रकाशित किए जाएँगे।",
-    bodyEn: "Verified background and formative context will be published in this section.",
+    bodyHi: "शारदा राज का जन्म 7 जनवरी 1972 को पुवायाँ, शाहजहाँपुर (उत्तर प्रदेश) में हुआ।",
+    bodyEn: "Sharda Raj was born on 7 January 1972 in Powayan, Shahjahanpur, Uttar Pradesh.",
   },
   {
     hi: "शिक्षा",
     en: "Education",
-    bodyHi: "शैक्षणिक संस्थान, विषय और योग्यताएँ आधिकारिक पुष्टि के बाद जोड़ी जाएँगी।",
-    bodyEn:
-      "Institutions, fields of study and qualifications will be added after official confirmation.",
+    bodyHi: "उन्होंने वर्ष 2002 में रोहिलखंड विश्वविद्यालय, बरेली से राजनीति विज्ञान में स्नातक की शिक्षा पूर्ण की।",
+    bodyEn: "She graduated in Political Science from Rohilkhand University, Bareilly in 2002.",
   },
   {
     hi: "सार्वजनिक जीवन में प्रवेश",
     en: "Entry into Public Life",
-    bodyHi: "सार्वजनिक जीवन से जुड़े आरंभिक पड़ाव पुष्टि के बाद साझा किए जाएँगे।",
-    bodyEn: "Early milestones in public life will be shared once confirmed.",
+    bodyHi:
+      "वर्ष 2010 में समाजवादी पार्टी की सदस्यता ग्रहण कर उन्होंने सक्रिय सार्वजनिक और राजनीतिक जीवन की शुरुआत की। समाजवादी पार्टी के आंदोलनों में सहभागिता के दौरान वे 7, 8 एवं 9 मार्च 2011 को जेल गईं, जुलाई 2012 में समाजवादी पार्टी महिला सभा की राष्ट्रीय कार्यकारिणी सदस्य बनीं और लखीमपुर खीरी लोकसभा क्षेत्र के प्रत्याशी के समर्थन में सक्रिय चुनाव प्रचार किया।",
+    bodyEn:
+      "She joined the Samajwadi Party in 2010, marking the start of her active public and political journey. She went to jail on 7, 8 and 9 March 2011 during Samajwadi Party movements, became a National Executive Member of the Samajwadi Party Mahila Sabha in July 2012, and actively campaigned for the Lok Sabha candidate from Lakhimpur Kheri.",
   },
   {
     hi: "संस्थागत अनुभव",
     en: "Institutional Experience",
-    bodyHi: "संस्थागत दायित्वों और नियुक्तियों का विवरण सत्यापित होने पर प्रकाशित होगा।",
-    bodyEn: "Institutional responsibilities and appointments will be listed once verified.",
+    bodyHi:
+      "वर्ष 2014 में उन्होंने उत्तर प्रदेश अनुसूचित जाति एवं जनजाति (SC/ST) आयोग की सदस्य के रूप में पदभार संभाला, तथा वर्ष 2016 में जिला योजना समिति, लखीमपुर खीरी की सदस्य रहीं।",
+    bodyEn:
+      "In 2014, she joined and served as a Member of the Uttar Pradesh SC/ST Commission, and in 2016 she served as a Member of the District Planning Committee (Jila Yojna Samiti), Lakhimpur Kheri.",
   },
   {
     hi: "लेखन एवं विचार",
     en: "Writing & Thought",
     bodyHi:
-      "शारदा राज अपनी पुस्तक ‘अंतःसलिला: सामाजिक न्याय से PDA तक’ में जाति, सत्ता, प्रतिनिधित्व और 2047 के भारत में सामाजिक न्याय की संभावनाओं का विश्लेषण करती हैं।",
+      "वर्ष 2026 में प्रकाशित अपनी प्रथम पुस्तक ‘अंतःसलिला: सामाजिक न्याय से PDA तक’ में शारदा राज जाति, सत्ता, प्रतिनिधित्व और 2047 के भारत में सामाजिक न्याय की संभावनाओं का विश्लेषण करती हैं।",
     bodyEn:
-      "In her book Antah Salila: Samajik Nyay Se PDA Tak, Sharda Raj examines caste, power, democratic representation and the future of social justice toward India 2047.",
+      "In her first book Antah Salila: Samajik Nyay Se PDA Tak, published in 2026, Sharda Raj examines caste, power, democratic representation and the future of social justice toward India 2047.",
   },
   {
     hi: "दृष्टि और मूल्य",
     en: "Vision & Values",
-    bodyHi: "यह अनुभाग शारदा राज के स्वीकृत सार्वजनिक संदेश और मूल्यों को संकलित करेगा।",
-    bodyEn: "This section will bring together Sharda Raj's approved public message and values.",
+    bodyHi: "संवैधानिक समानता, नागरिक गरिमा, जनसंवाद और समावेशी विकास उनके सार्वजनिक जीवन के केंद्रीय मूल्य हैं।",
+    bodyEn:
+      "Constitutional equality, citizen dignity, public dialogue and inclusive development form the core values of her public life.",
   },
 ];
 

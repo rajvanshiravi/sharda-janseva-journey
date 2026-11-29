@@ -7,17 +7,17 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { textFor, useLocale } from "@/components/locale-provider";
 import { EditorialEmpty, PageIntro, SiteFrame } from "@/components/site-frame";
 import { publicConnectQuery } from "@/lib/public-content";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/public-connect")({
   loader: ({ context }) => context.queryClient.ensureQueryData(publicConnectQuery),
-  head: () => ({ meta: [
-    { title: "Public Connect | Sharda Raj" },
-    { name: "description", content: "A public engagement archive for community meetings, visits, discussions and social events." },
-    { property: "og:title", content: "Public Connect | Sharda Raj" },
-    { property: "og:description", content: "Public meetings and community engagement, shared with verified context." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  head: () =>
+    buildPageHead({
+      title: "Public Connect & Community Dialogue | Sharda Raj",
+      description:
+        "A verified public engagement archive featuring community meetings, field visits, discussions and social events led by Sharda Raj.",
+      path: "/public-connect",
+    }),
   component: PublicConnectPage,
 });
 

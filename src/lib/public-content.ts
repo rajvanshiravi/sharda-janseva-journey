@@ -1,13 +1,17 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
-import { SEEDED_NEWS_ITEMS, SEEDED_PUBLIC_STATEMENTS } from "@/lib/editorial-releases";
+import {
+  SEEDED_NEWS_ITEMS,
+  SEEDED_PUBLIC_STATEMENTS,
+  SEEDED_TIMELINE_ITEMS,
+} from "@/lib/editorial-releases";
 
 export const homepageContentQuery = queryOptions({
   queryKey: ["public", "homepage"],
   queryFn: async () => {
     const [timeline, news, statements] = await Promise.all([
-      supabase.from("timeline").select("*").eq("published", true).order("display_order").limit(3),
+      supabase.from("timeline").select("*").eq("published", true).order("display_order"),
       supabase
         .from("news")
         .select("*")
@@ -26,13 +30,28 @@ export const homepageContentQuery = queryOptions({
     if (timeline.error) throw timeline.error;
     if (news.error) throw news.error;
     if (statements.error) throw statements.error;
+    const timelineRows = timeline.data ?? [];
     const newsRows = news.data ?? [];
     const statementRows = statements.data ?? [];
     return {
-      timeline: timeline.data ?? [],
+      timeline: timelineRows.length ? timelineRows : SEEDED_TIMELINE_ITEMS,
       news: newsRows.length ? newsRows : SEEDED_NEWS_ITEMS.slice(0, 3),
       statements: statementRows.length ? statementRows : SEEDED_PUBLIC_STATEMENTS.slice(0, 1),
     };
+  },
+});
+
+export const publicTimelineQuery = queryOptions({
+  queryKey: ["public", "timeline"],
+  queryFn: async () => {
+    const { data, error } = await supabase
+      .from("timeline")
+      .select("*")
+      .eq("published", true)
+      .order("display_order");
+    if (error) throw error;
+    const rows = data ?? [];
+    return rows.length ? rows : SEEDED_TIMELINE_ITEMS;
   },
 });
 

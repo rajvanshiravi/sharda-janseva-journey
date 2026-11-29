@@ -11,23 +11,19 @@ import {
 } from "@/components/site-frame";
 import { BookShowcase } from "@/components/book-showcase";
 import { homepageContentQuery } from "@/lib/public-content";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(homepageContentQuery),
-  head: () => ({
-    meta: [
-      { title: "Sharda Raj | Author & Public Leadership" },
-      {
-        name: "description",
-        content:
-          "The official website of Sharda Raj — author of Antah Salila: Samajik Nyay Se PDA Tak, dedicated to public service, social justice and public welfare.",
-      },
-      { property: "og:title", content: "Sharda Raj | Author & Public Leadership" },
-      { property: "og:description", content: "Public Service • Social Justice • Public Welfare." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Sharda Raj | Author & Public Leadership — Uttar Pradesh",
+      description:
+        "Official website of Sharda Raj — author of Antah Salila: Samajik Nyay Se PDA Tak, former Member of the Uttar Pradesh SC/ST Commission, dedicated to social justice and public welfare.",
+      ogDescription:
+        "Official platform of Sharda Raj — Public Service, Social Justice and Public Welfare. Explore her journey, book Antah Salila, newsroom updates and dialogue.",
+      path: "/",
+    }),
   component: HomePage,
 });
 
@@ -179,8 +175,8 @@ function HomePage() {
               title={textFor(locale, "जनसेवा की यात्रा", "A Public Journey")}
               description={textFor(
                 locale,
-                "महत्वपूर्ण पड़ाव सत्यापित जानकारी के साथ क्रमवार साझा किए जाएँगे।",
-                "Verified milestones will be shared here in chronological order.",
+                "शारदा राज के जीवन, शिक्षा, सार्वजनिक दायित्व और लेखन के महत्वपूर्ण पड़ाव क्रमवार।",
+                "Key verified milestones from Sharda Raj's life, education, public service and authorship.",
               )}
             />
             <div className="mb-8">
@@ -190,11 +186,11 @@ function HomePage() {
             </div>
           </div>
           {home.timeline.length ? (
-            <div className="grid gap-5 border-t border-border pt-5 md:grid-cols-3">
+            <div className="grid gap-x-6 gap-y-8 border-t border-border pt-7 sm:grid-cols-2 lg:grid-cols-3">
               {home.timeline.map((milestone) => (
-                <article key={milestone.id} className="border-l border-primary/40 pl-5">
+                <article key={milestone.id} className="border-l-2 border-primary/40 pl-5">
                   <p className="text-sm font-semibold tabular-nums text-primary">
-                    {milestone.year}
+                    {milestone.year || textFor(locale, "चुनावी अभियान", "Electoral Campaign")}
                   </p>
                   <h3 className="mt-2 font-hindi text-xl font-bold">
                     {textFor(locale, milestone.title_hi, milestone.title_en)}
