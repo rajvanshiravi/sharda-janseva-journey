@@ -1,16 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { textFor, useLocale } from "@/components/locale-provider";
 import { PageIntro, SiteFrame } from "@/components/site-frame";
-import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy-policy")({
-  head: () =>
-    buildPageHead({
-      title: "Privacy Policy | Sharda Raj Official Website",
-      description:
-        "Learn how visitor information and public-interest contact enquiries are handled with care on the official website of Sharda Raj.",
-      path: "/privacy-policy",
-    }),
+  head: () => ({
+    meta: [
+      { title: "Privacy Policy | Sharda Raj" },
+      {
+        name: "description",
+        content: "Privacy information for visitors to the official website of Sharda Raj.",
+      },
+      { property: "og:title", content: "Privacy Policy | Sharda Raj" },
+      {
+        property: "og:description",
+        content: "How information is handled on the official website of Sharda Raj.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: PrivacyPage,
 });
 

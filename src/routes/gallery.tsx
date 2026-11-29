@@ -6,17 +6,17 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { textFor, useLocale } from "@/components/locale-provider";
 import { EditorialEmpty, PageIntro, SiteFrame } from "@/components/site-frame";
 import { publicGalleryQuery } from "@/lib/public-content";
-import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/gallery")({
   loader: ({ context }) => context.queryClient.ensureQueryData(publicGalleryQuery),
-  head: () =>
-    buildPageHead({
-      title: "Photo & Video Gallery | Sharda Raj",
-      description:
-        "Browse authentic photographs and videos from public meetings, community gatherings and social activities across Sharda Raj's public engagement archive.",
-      path: "/gallery",
-    }),
+  head: () => ({ meta: [
+    { title: "Gallery | Sharda Raj" },
+    { name: "description", content: "Photographs, public meetings, events and videos from Sharda Raj's public engagement archive." },
+    { property: "og:title", content: "Gallery | Sharda Raj" },
+    { property: "og:description", content: "An editorial archive of authentic public engagement photographs and video." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: GalleryPage,
 });
 

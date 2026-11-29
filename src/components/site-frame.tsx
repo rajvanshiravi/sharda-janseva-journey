@@ -3,6 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, Facebook, Instagram, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { textFor, useLocale } from "@/components/locale-provider";
+import { MediumIcon, QuoraIcon } from "@/components/social-icons";
 
 const navigation = [
   { to: "/", en: "Home", hi: "मुखपृष्ठ" },
@@ -179,22 +180,22 @@ function SiteFooter() {
               "Village Baniyani, P.O. Jewan, Powayan, Shahjahanpur, Uttar Pradesh 242401",
             )}
           </p>
-          <div className="mt-4 flex items-center gap-4">
+          <div className="mt-4 flex items-center gap-3">
             <a
               href="https://www.facebook.com/shardarajpasi"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center opacity-80 transition-opacity hover:opacity-100"
+              className="inline-flex size-9 items-center justify-center rounded-sm border border-background/20 opacity-85 transition-all hover:border-background/60 hover:opacity-100"
               aria-label={textFor(locale, "फेसबुक: shardarajpasi", "Facebook: shardarajpasi")}
               title={textFor(locale, "फेसबुक: shardarajpasi", "Facebook: shardarajpasi")}
             >
-              <Facebook aria-hidden="true" className="size-5" />
+              <Facebook aria-hidden="true" className="size-4" />
             </a>
             <a
               href="https://www.instagram.com/shardarajofficial"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center opacity-80 transition-opacity hover:opacity-100"
+              className="inline-flex size-9 items-center justify-center rounded-sm border border-background/20 opacity-85 transition-all hover:border-background/60 hover:opacity-100"
               aria-label={textFor(
                 locale,
                 "इंस्टाग्राम: shardarajofficial",
@@ -202,7 +203,27 @@ function SiteFooter() {
               )}
               title={textFor(locale, "इंस्टाग्राम: shardarajofficial", "Instagram: shardarajofficial")}
             >
-              <Instagram aria-hidden="true" className="size-5" />
+              <Instagram aria-hidden="true" className="size-4" />
+            </a>
+            <a
+              href="https://medium.com/@shardaraj"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex size-9 items-center justify-center rounded-sm border border-background/20 opacity-85 transition-all hover:border-background/60 hover:opacity-100"
+              aria-label={textFor(locale, "मीडियम: shardaraj", "Medium: shardaraj")}
+              title={textFor(locale, "मीडियम: shardaraj", "Medium: shardaraj")}
+            >
+              <MediumIcon className="size-4" />
+            </a>
+            <a
+              href="https://www.quora.com/profile/Sharda-Raj-2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex size-9 items-center justify-center rounded-sm border border-background/20 opacity-85 transition-all hover:border-background/60 hover:opacity-100"
+              aria-label={textFor(locale, "क्वोरा: Sharda Raj", "Quora: Sharda Raj")}
+              title={textFor(locale, "क्वोरा: Sharda Raj", "Quora: Sharda Raj")}
+            >
+              <QuoraIcon className="size-4" />
             </a>
           </div>
         </div>

@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { textFor, useLocale } from "@/components/locale-provider";
 import { EditorialEmpty, SiteFrame } from "@/components/site-frame";
 import { publicArticleQuery } from "@/lib/public-content";
-import { buildPageHead, canonicalUrl, DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/news/$slug")({
   loader: ({ context, params }) =>
@@ -16,37 +15,24 @@ export const Route = createFileRoute("/news/$slug")({
     const articleDescription =
       loaderData?.seo_description_en ||
       loaderData?.excerpt_en ||
-      "Official press release and public statement from Sharda Raj.";
-    const path = `/news/${params.slug}`;
-    const image = loaderData?.featured_image?.startsWith("https://")
-      ? loaderData.featured_image
-      : DEFAULT_OG_IMAGE;
-
-    return buildPageHead({
-      title: `${articleTitle} | Sharda Raj Newsroom`,
-      description: articleDescription,
-      path,
-      ogType: "article",
-      image,
-      imageAlt: articleTitle,
-      publishedTime: loaderData?.published_at ?? null,
-      modifiedTime: loaderData?.updated_at ?? null,
-      jsonLd: {
-        "@context": "https://schema.org",
-        "@type": "NewsArticle",
-        headline: articleTitle,
-        description: articleDescription,
-        image: [image],
-        ...(loaderData?.published_at ? { datePublished: loaderData.published_at } : {}),
-        ...(loaderData?.updated_at ? { dateModified: loaderData.updated_at } : {}),
-        author: { "@id": `${SITE_URL}/#person` },
-        publisher: { "@id": `${SITE_URL}/#person` },
-        mainEntityOfPage: {
-          "@type": "WebPage",
-          "@id": canonicalUrl(path),
-        },
-      },
-    });
+      "Official newsroom article from Sharda Raj.";
+    const image = loaderData?.featured_image;
+    return {
+      meta: [
+        { title: `${articleTitle} | Sharda Raj Newsroom` },
+        { name: "description", content: articleDescription },
+        { property: "og:title", content: `${articleTitle} | Sharda Raj Newsroom` },
+        { property: "og:description", content: articleDescription },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(image?.startsWith("https://")
+          ? [
+              { property: "og:image", content: image },
+              { name: "twitter:image", content: image },
+            ]
+          : []),
+      ],
+    };
   },
   component: NewsArticlePage,
 });
