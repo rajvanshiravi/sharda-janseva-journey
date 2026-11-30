@@ -29,6 +29,13 @@
       "when": 1795887669442,
       "tag": "0003_extend_profile_and_video_media_access",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796038944692,
+      "tag": "0004_restrict_media_reads",
+      "breakpoints": true
     }
   ]
 }
