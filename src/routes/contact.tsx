@@ -111,7 +111,7 @@ function ContactPage() {
               title={textFor(locale, "कार्यालय का पता", "Office address")}
               value={textFor(
                 locale,
-                "ग्राम बनियानी, डाकघर जेवन, पुवायाँ, शाहजहाँपुर, उत्तर प्रदेश 242401",
+                "ग्राम बनियानी, पो. जेवां, पुवायाँ, शाहजहाँपुर, उत्तर प्रदेश 242401",
                 "Village Baniyani, P.O. Jewan, Powayan, Shahjahanpur, Uttar Pradesh 242401",
               )}
             />

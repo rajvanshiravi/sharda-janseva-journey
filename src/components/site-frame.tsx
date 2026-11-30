@@ -175,7 +175,7 @@ function SiteFooter() {
           <p className="mt-2 max-w-xs text-sm leading-6 opacity-80">
             {textFor(
               locale,
-              "ग्राम बनियानी, डाकघर जेवन, पुवायाँ, शाहजहाँपुर, उत्तर प्रदेश 242401",
+              "ग्राम बनियानी, पो. जेवां, पुवायाँ, शाहजहाँपुर, उत्तर प्रदेश 242401",
               "Village Baniyani, P.O. Jewan, Powayan, Shahjahanpur, Uttar Pradesh 242401",
             )}
           </p>
