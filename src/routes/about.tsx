@@ -7,9 +7,9 @@ import { buildPageHead, canonicalUrl, SITE_URL } from "@/lib/seo";
 export const Route = createFileRoute("/about")({
   head: () =>
     buildPageHead({
-      title: "About Sharda Raj | Official Biography & Book",
+      title: "About Sharda Raj | Official Biography & Books",
       description:
-        "Official biography of Sharda Raj — born in Powayan, Shahjahanpur, Political Science graduate from Rohilkhand University, former UP SC/ST Commission Member and author of Antah Salila.",
+        "Official biography of Sharda Raj — social worker, writer, former Member of the Uttar Pradesh SC/ST Commission, and author of 'The Pasi' and 'Antah Salila: Samajik Nyay Se PDA Tak'.",
       path: "/about",
       ogType: "profile",
       jsonLd: {
@@ -56,16 +56,17 @@ const biographySections = [
     hi: "लेखन एवं विचार",
     en: "Writing & Thought",
     bodyHi:
-      "वर्ष 2026 में प्रकाशित अपनी प्रथम पुस्तक ‘अंतःसलिला: सामाजिक न्याय से PDA तक’ में शारदा राज जाति, सत्ता, प्रतिनिधित्व और 2047 के भारत में सामाजिक न्याय की संभावनाओं का विश्लेषण करती हैं।",
+      "शारदा राज ऐतिहासिक प्रलेखन को सामाजिक जागरूकता और बौद्धिक सशक्तिकरण का महत्वपूर्ण माध्यम मानती हैं। अपनी पुस्तकों ‘द पासी: भारत के एक मूलनिवासी समुदाय की मानवशास्त्रीय यात्रा’ (अंग्रेजी अनुवाद: रवि राजवंशी) तथा ‘अंतःसलिला: सामाजिक न्याय से PDA तक’ के माध्यम से वे सामुदायिक इतिहास, सांस्कृतिक परंपराओं, जाति, प्रतिनिधित्व और 2047 के भारत में सामाजिक न्याय की संभावनाओं का विश्लेषण करती हैं।",
     bodyEn:
-      "In her first book Antah Salila: Samajik Nyay Se PDA Tak, published in 2026, Sharda Raj examines caste, power, democratic representation and the future of social justice toward India 2047.",
+      "Sharda Raj views historical documentation as an important instrument of social awareness and intellectual empowerment. Through her books 'The Pasi: An Anthropological Journey of an Indigenous Community in India' (English translation by Ravi Rajvanshi) and 'Antah Salila: Samajik Nyay Se PDA Tak', she explores community history, cultural heritage, social transformation, democratic representation and social justice toward India 2047.",
   },
   {
     hi: "दृष्टि और मूल्य",
     en: "Vision & Values",
-    bodyHi: "संवैधानिक समानता, नागरिक गरिमा, जनसंवाद और समावेशी विकास उनके सार्वजनिक जीवन के केंद्रीय मूल्य हैं।",
+    bodyHi:
+      "संवैधानिक समानता, ऐतिहासिक जागरूकता, संतुलित व्याख्या, विविध दृष्टिकोणों का सम्मान और कम प्रतिनिधित्व वाले इतिहास की व्यापक स्वीकृति उनके सार्वजनिक जीवन व लेखन के केंद्रीय मूल्य हैं।",
     bodyEn:
-      "Constitutional equality, citizen dignity, public dialogue and inclusive development form the core values of her public life.",
+      "Constitutional equality, dignity, historical awareness, balanced interpretation, respect for diverse perspectives and greater recognition of underrepresented histories form the core values of her public life and writing.",
   },
 ];
 
@@ -90,31 +91,49 @@ function AboutPage() {
         />
         <div className="max-w-3xl self-center">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-            {textFor(locale, "लेखिका एवं सार्वजनिक नेतृत्व", "Author & Public Leadership")}
+            {textFor(locale, "लेखिका परिचय", "About the Author")}
           </p>
           <h2
             className={`text-3xl font-bold leading-tight sm:text-4xl ${isHindi ? "font-hindi" : ""}`}
           >
             {textFor(
               locale,
-              "जनता के साथ संवाद और जनहित के प्रति प्रतिबद्धता।",
-              "A commitment to public engagement and the common good.",
+              "सामाजिक न्याय, ऐतिहासिक प्रलेखन और सामुदायिक गरिमा के प्रति प्रतिबद्धता।",
+              "Committed to social justice, historical documentation and community dignity.",
             )}
           </h2>
+          <div
+            className={`mt-6 space-y-4 text-base leading-7 text-muted-foreground ${isHindi ? "font-hindi text-[1.03rem] leading-8" : ""}`}
+          >
+            <p>
+              {textFor(
+                locale,
+                "शारदा राज एक समाजसेवी, लेखिका और सार्वजनिक व्यक्तित्व हैं, जिनका कार्य सामाजिक न्याय, सामुदायिक विकास तथा भारतीय समाज के ऐतिहासिक रूप से वंचित वर्गों के उत्थान से गहराई से जुड़ा रहा है। वे उत्तर प्रदेश अनुसूचित जाति एवं जनजाति आयोग की पूर्व सदस्य रही हैं, जहाँ उनकी सार्वजनिक सहभागिता सामाजिक प्रतिनिधित्व, समानता और संवैधानिक मूल्यों के प्रति दीर्घकालिक प्रतिबद्धता को दर्शाती है।",
+                "Sharda Raj is a social worker, writer, and public figure whose work has been closely associated with social justice, community development, and the advancement of historically marginalized sections of Indian society. She is a former Member of the Uttar Pradesh Scheduled Castes and Scheduled Tribes Commission, where her public engagement reflected a longstanding commitment to social representation, equality, and constitutional values.",
+              )}
+            </p>
+            <p>
+              {textFor(
+                locale,
+                "वंचित समुदायों के इतिहास, पहचान और सांस्कृतिक विरासत में गहरी रुचि रखने वाली शारदा राज ऐतिहासिक प्रलेखन को सामाजिक जागरूकता और बौद्धिक सशक्तिकरण का महत्वपूर्ण माध्यम मानती हैं। उत्तर प्रदेश के समृद्ध और जटिल सामाजिक इतिहास से जुड़ी उनकी जमीनी समझ उन समुदायों के जीवित अनुभवों, परंपराओं और आकांक्षाओं को सामने लाती है जिन्हें मुख्यधारा के ऐतिहासिक आख्यानों में प्रायः सीमित स्थान मिला है।",
+                "With a deep interest in the history, identity, and cultural heritage of marginalized communities, Sharda Raj views historical documentation as an important instrument of social awareness and intellectual empowerment. Coming from Uttar Pradesh, a region with a rich and complex social history, she brings a grounded understanding of the lived experiences, traditions, and aspirations of communities whose contributions have often received limited attention in mainstream historical narratives.",
+              )}
+            </p>
+            <p>
+              {textFor(
+                locale,
+                "उनका लेखन समुदायों की ऐतिहासिक यात्रा, सामाजिक रूपांतरण, सांस्कृतिक परंपराओं और भारतीय सभ्यता के व्यापक ढाँचे में उनके स्थान को गरिमा, संतुलित व्याख्या और विविध दृष्टिकोणों के सम्मान के साथ प्रस्तुत करता है।",
+                "Her writing reflects an interest in exploring the historical journey of communities, their social transformations, cultural traditions, and place within the broader framework of Indian civilization—approaching these subjects with dignity, historical awareness, balanced interpretation, and respect for diverse perspectives.",
+              )}
+            </p>
+          </div>
           <p
-            className={`mt-6 text-lg leading-8 text-muted-foreground ${isHindi ? "font-hindi" : ""}`}
+            className={`mt-5 border-l-2 border-primary pl-4 text-sm leading-6 text-foreground ${isHindi ? "font-hindi" : ""}`}
           >
             {textFor(
               locale,
-              "यह परिचय आधिकारिक जानकारी और स्वीकृत सामग्री के आधार पर तैयार किया जा रहा है। अपनी पुस्तक ‘अंतःसलिला: सामाजिक न्याय से PDA तक’ के माध्यम से शारदा राज भारतीय लोकतंत्र में समानता, प्रतिनिधित्व, सामाजिक न्याय और नागरिक गरिमा के प्रश्नों को सामने रखती हैं।",
-              "This biography is grounded in official information and approved material. Through her book Antah Salila: Samajik Nyay Se PDA Tak, Sharda Raj engages deeply with questions of equality, representation, social justice and citizen dignity in Indian democracy.",
-            )}
-          </p>
-          <p className="mt-5 border-l-2 border-primary pl-4 text-sm leading-6 text-muted-foreground">
-            {textFor(
-              locale,
-              "कोई अपुष्ट पद, तारीख या उपलब्धि प्रकाशित नहीं की जाएगी।",
-              "No unverified designation, date or achievement will be published.",
+              "‘द पासी’ सामुदायिक इतिहास के संरक्षण, पहचान व सामाजिक रूपांतरण के प्रश्नों की पड़ताल तथा भारत में ऐतिहासिक प्रतिनिधित्व, गरिमा और सामाजिक समानता पर व्यापक विमर्श के प्रति उनकी प्रतिबद्धता का प्रतीक है।",
+              "THE PASI represents her commitment to preserving community history, examining questions of identity and social transformation, and contributing to a broader conversation about historical representation, dignity, and social equality in India.",
             )}
           </p>
         </div>

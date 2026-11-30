@@ -19,9 +19,9 @@ export const Route = createFileRoute("/")({
     buildPageHead({
       title: "Sharda Raj | Author & Public Leadership — Uttar Pradesh",
       description:
-        "Official website of Sharda Raj — author of Antah Salila: Samajik Nyay Se PDA Tak, former Member of the Uttar Pradesh SC/ST Commission, dedicated to social justice and public welfare.",
+        "Official website of Sharda Raj — author of 'The Pasi' and 'Antah Salila: Samajik Nyay Se PDA Tak', former Member of the Uttar Pradesh SC/ST Commission, dedicated to social justice and community history.",
       ogDescription:
-        "Official platform of Sharda Raj — Public Service, Social Justice and Public Welfare. Explore her journey, book Antah Salila, newsroom updates and dialogue.",
+        "Official platform of Sharda Raj — Public Service, Social Justice and Public Welfare. Explore her journey, books 'The Pasi' and 'Antah Salila', newsroom updates and dialogue.",
       path: "/",
     }),
   component: HomePage,
@@ -114,8 +114,8 @@ function HomePage() {
             <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
               {textFor(
                 locale,
-                "लेखिका — अंतःसलिला: सामाजिक न्याय से PDA तक",
-                "Author of Antah Salila: Samajik Nyay Se PDA Tak",
+                "लेखिका — ‘द पासी’ एवं ‘अंतःसलिला: सामाजिक न्याय से PDA तक’",
+                "Author of 'The Pasi' & 'Antah Salila: Samajik Nyay Se PDA Tak'",
               )}
             </p>
           </div>
@@ -143,15 +143,17 @@ function HomePage() {
             <p className={`text-lg leading-8 text-muted-foreground ${isHindi ? "font-hindi" : ""}`}>
               {textFor(
                 locale,
-                "यह आधिकारिक मंच शारदा राज के सार्वजनिक जीवन, जनसंवाद और सामाजिक न्याय से जुड़े विचारों का विश्वसनीय परिचय प्रस्तुत करता है। अपनी पुस्तक ‘अंतःसलिला: सामाजिक न्याय से PDA तक’ में उन्होंने जाति, सत्ता, प्रतिनिधित्व और बराबरी से जुड़े प्रश्नों पर गहराई से विचार किया है।",
-                "This official platform shares Sharda Raj's public life, community engagement and work toward social justice. In her book Antah Salila: Samajik Nyay Se PDA Tak, she examines enduring questions of caste, power, representation and equality in Indian democracy.",
+                "शारदा राज एक समाजसेवी, लेखिका और सार्वजनिक व्यक्तित्व हैं, जिनका कार्य सामाजिक न्याय, सामुदायिक विकास तथा भारतीय समाज के ऐतिहासिक रूप से वंचित वर्गों के उत्थान से गहराई से जुड़ा रहा है। वे उत्तर प्रदेश अनुसूचित जाति एवं जनजाति आयोग की पूर्व सदस्य रही हैं।",
+                "Sharda Raj is a social worker, writer, and public figure whose work has been closely associated with social justice, community development, and the advancement of historically marginalized sections of Indian society. She is a former Member of the Uttar Pradesh Scheduled Castes and Scheduled Tribes Commission.",
               )}
             </p>
-            <p className="mt-4 text-sm leading-6 text-muted-foreground">
+            <p
+              className={`mt-4 text-base leading-7 text-muted-foreground ${isHindi ? "font-hindi" : ""}`}
+            >
               {textFor(
                 locale,
-                "जीवनी और संस्थागत अनुभव से जुड़े विस्तृत विवरण अंतिम पुष्टि के बाद प्रकाशित किए जाएँगे।",
-                "Additional biographical and institutional details will be published after final verification.",
+                "अपनी पुस्तकों ‘द पासी: भारत के एक मूलनिवासी समुदाय की मानवशास्त्रीय यात्रा’ तथा ‘अंतःसलिला: सामाजिक न्याय से PDA तक’ के माध्यम से वे सामुदायिक इतिहास के संरक्षण, सांस्कृतिक विरासत, प्रतिनिधित्व, गरिमा और सामाजिक समानता के प्रश्नों को सामने रखती हैं।",
+                "Through her books 'The Pasi: An Anthropological Journey of an Indigenous Community in India' and 'Antah Salila: Samajik Nyay Se PDA Tak', she documents underrepresented community histories and examines questions of identity, representation, dignity, and social equality in India.",
               )}
             </p>
             <div className="mt-7">

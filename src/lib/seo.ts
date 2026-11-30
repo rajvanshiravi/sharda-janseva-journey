@@ -1,8 +1,4 @@
-export const SITE_URL = (
-  (typeof process !== "undefined" && process.env?.["APP_URL"]) ||
-  import.meta.env?.["VITE_SITE_URL"] ||
-  "https://shardaraj.in"
-).replace(/\/$/, "");
+export const SITE_URL = "https://shardaraj.in";
 
 export const SITE_NAME = "Sharda Raj";
 export const SITE_NAME_HI = "शारदा राज";
@@ -12,6 +8,11 @@ export const FAVICON_URL = `${SITE_URL}/favicon.png`;
 export const DEFAULT_KEYWORDS = [
   "Sharda Raj",
   "शारदा राज",
+  "The Pasi",
+  "द पासी",
+  "The Pasi An Anthropological Journey of an Indigenous Community in India",
+  "Ravi Rajvanshi",
+  "Pasi community history",
   "Antah Salila",
   "अंतःसलिला",
   "Samajik Nyay Se PDA Tak",
@@ -45,9 +46,9 @@ export const PERSON_JSON_LD = {
   alternateName: ["शारदा राज"],
   url: SITE_URL,
   image: FAVICON_URL,
-  jobTitle: "Author & Public Leader",
+  jobTitle: "Author, Social Worker & Public Leader",
   description:
-    "Author of Antah Salila: Samajik Nyay Se PDA Tak, former Member of the Uttar Pradesh SC/ST Commission, and public leader dedicated to social justice and public welfare.",
+    "Social worker, writer and public figure; author of 'The Pasi: An Anthropological Journey of an Indigenous Community in India' and 'Antah Salila: Samajik Nyay Se PDA Tak'; former Member of the Uttar Pradesh SC/ST Commission.",
   birthDate: "1972-01-07",
   birthPlace: {
     "@type": "Place",
@@ -105,6 +106,24 @@ export const BOOK_JSON_LD = {
     "An analytical work examining caste, constitutional equality, democratic representation, PDA participation and the future of social justice toward India 2047.",
 };
 
+export const THE_PASI_BOOK_JSON_LD = {
+  "@type": "Book",
+  "@id": `${SITE_URL}/#the-pasi`,
+  name: "The Pasi: An Anthropological Journey of an Indigenous Community in India",
+  alternateName: "द पासी",
+  author: { "@id": `${SITE_URL}/#person` },
+  translator: {
+    "@type": "Person",
+    name: "Ravi Rajvanshi",
+  },
+  image: `${SITE_URL}/assets/aistudio/The_Pasi__An_Indian_Portrait_f9c24d45.png`,
+  datePublished: "2026",
+  inLanguage: "en",
+  genre: "Anthropology & Social History",
+  description:
+    "An anthropological and historical exploration preserving community history, examining identity and social transformation, and advancing historical representation, dignity, and social equality in India.",
+};
+
 export const ROOT_SCHEMA_GRAPH = {
   "@context": "https://schema.org",
   "@graph": [
@@ -115,11 +134,12 @@ export const ROOT_SCHEMA_GRAPH = {
       name: "Sharda Raj | Official Website",
       alternateName: "शारदा राज — आधिकारिक वेबसाइट",
       description:
-        "Official website of Sharda Raj — author of Antah Salila: Samajik Nyay Se PDA Tak, dedicated to public service, social justice and public welfare.",
+        "Official website of Sharda Raj — author of 'The Pasi' and 'Antah Salila: Samajik Nyay Se PDA Tak', dedicated to public service, social justice and community history.",
       inLanguage: ["en-IN", "hi-IN"],
       publisher: { "@id": `${SITE_URL}/#person` },
     },
     PERSON_JSON_LD,
+    THE_PASI_BOOK_JSON_LD,
     BOOK_JSON_LD,
   ],
 };

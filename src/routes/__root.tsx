@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Official website of Sharda Raj — author of Antah Salila: Samajik Nyay Se PDA Tak, dedicated to public service, social justice and public welfare.",
+          "Official website of Sharda Raj — author of 'The Pasi' and 'Antah Salila: Samajik Nyay Se PDA Tak', dedicated to public service, social justice and community history.",
       },
       { name: "keywords", content: DEFAULT_KEYWORDS.join(", ") },
       { name: "author", content: SITE_NAME },

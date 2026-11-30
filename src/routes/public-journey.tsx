@@ -11,7 +11,7 @@ export const Route = createFileRoute("/public-journey")({
     buildPageHead({
       title: "Public Journey (1972–2026) | Sharda Raj",
       description:
-        "Chronological record of Sharda Raj's life and public service — Rohilkhand University, Samajwadi Party, Mahila Sabha, UP SC/ST Commission, District Planning Committee and 2026 book.",
+        "Chronological record of Sharda Raj's life and public service — Rohilkhand University, Samajwadi Party, Mahila Sabha, UP SC/ST Commission, District Planning Committee and her 2026 books 'Antah Salila' and 'The Pasi'.",
       path: "/public-journey",
     }),
   component: PublicJourneyPage,

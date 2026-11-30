@@ -1,6 +1,139 @@
-import type { Tables } from "@/integrations/supabase/types";
+export interface NewsItem {
+  id: string;
+  slug: string;
+  category: string;
+  status: string;
+  language: string;
+  author: string;
+  featured_image: string | null;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+  title_en: string;
+  title_hi: string;
+  excerpt_en: string;
+  excerpt_hi: string;
+  content_en: string;
+  content_hi: string;
+  seo_title_en: string | null;
+  seo_title_hi: string | null;
+  seo_description_en: string | null;
+  seo_description_hi: string | null;
+}
 
-export const SEEDED_NEWS_ITEMS: Tables<"news">[] = [
+export interface PublicStatementItem {
+  id: string;
+  published: boolean;
+  published_at: string | null;
+  updated_at: string;
+  title_en: string;
+  title_hi: string;
+  content_en: string;
+  content_hi: string;
+}
+
+export interface TimelineItem {
+  id: string;
+  year: string;
+  display_order: number;
+  published: boolean;
+  image_url: string | null;
+  created_at: string;
+  updated_at: string;
+  title_en: string;
+  title_hi: string;
+  description_en: string;
+  description_hi: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  category: string;
+  media_type: string;
+  image_url: string | null;
+  video_url: string | null;
+  alt_text_en: string;
+  alt_text_hi: string;
+  title_en: string;
+  title_hi: string;
+  description_en: string;
+  description_hi: string;
+  event_date: string | null;
+  display_order: number;
+  published: boolean;
+}
+
+export interface EventItem {
+  id: string;
+  category: string;
+  title_en: string;
+  title_hi: string;
+  description_en: string;
+  description_hi: string;
+  event_date: string | null;
+  featured_image: string | null;
+  location: string;
+  published: boolean;
+}
+
+export interface InitiativeItem {
+  id: string;
+  title_en: string;
+  title_hi: string;
+  description_en: string;
+  description_hi: string;
+  image_url: string | null;
+  display_order: number;
+  published: boolean;
+}
+
+export const SEEDED_NEWS_ITEMS: NewsItem[] = [
+  {
+    id: "pr-00-the-pasi-book-release",
+    slug: "official-press-release-the-pasi-book-by-sharda-raj",
+    category: "press-releases",
+    status: "published",
+    language: "bilingual",
+    author: "Office of Sharda Raj",
+    featured_image: null,
+    published_at: "2026-11-30T10:00:00.000Z",
+    created_at: "2026-11-30T10:00:00.000Z",
+    updated_at: "2026-11-30T10:00:00.000Z",
+    title_en:
+      "Press Release: Sharda Raj Announces New Book 'The Pasi: An Anthropological Journey of an Indigenous Community in India'",
+    title_hi:
+      "प्रेस विज्ञप्ति: शारदा राज की नई पुस्तक 'द पासी: भारत के एक मूलनिवासी समुदाय की मानवशास्त्रीय यात्रा' का आधिकारिक परिचय",
+    excerpt_en:
+      "Social worker, writer and former UP SC/ST Commission Member Sharda Raj presents her new book 'The Pasi' (English translation by Ravi Rajvanshi), dedicated to preserving community history, cultural heritage and historical representation in India.",
+    excerpt_hi:
+      "समाजसेवी, लेखिका और उत्तर प्रदेश अनुसूचित जाति एवं जनजाति आयोग की पूर्व सदस्य शारदा राज की नई पुस्तक 'द पासी' (अंग्रेजी अनुवाद: रवि राजवंशी) सामुदायिक इतिहास के संरक्षण, सांस्कृतिक विरासत और ऐतिहासिक प्रतिनिधित्व को समर्पित है।",
+    content_en: `Shahjahanpur, Uttar Pradesh — Social worker, writer and public figure Sharda Raj has announced her new book, "The Pasi: An Anthropological Journey of an Indigenous Community in India", with English translation by Ravi Rajvanshi. Following her earlier work "Antah Salila: Samajik Nyay Se PDA Tak", this new book marks a significant addition to her writing on social history, cultural heritage and historical representation in India.
+
+A former Member of the Uttar Pradesh Scheduled Castes and Scheduled Tribes Commission, Sharda Raj has long been associated with social justice, community development and the advancement of historically marginalized sections of Indian society. Viewing historical documentation as a vital instrument of social awareness and intellectual empowerment, she brings a grounded perspective shaped by the rich and complex social history of Uttar Pradesh.
+
+"THE PASI" reflects her commitment to preserving community history, examining questions of identity and social transformation, and encouraging informed public discourse and future research on communities whose lived experiences, traditions and contributions have often received limited attention in mainstream historical narratives.
+
+Exploring the community's historical journey, cultural traditions, social transformations and enduring place within the broader framework of Indian civilization, the book approaches its subject with dignity, historical awareness, balanced interpretation and respect for diverse perspectives.
+
+Readers, scholars, media representatives and institutions wishing to connect regarding the book or share correspondence may write to contact@shardaraj.in or send mail to Village Baniyani, P.O. Jewan, Powayan, Shahjahanpur, Uttar Pradesh 242401.`,
+    content_hi: `शाहजहाँपुर, उत्तर प्रदेश — समाजसेवी, लेखिका एवं सार्वजनिक व्यक्तित्व शारदा राज ने अपनी नई पुस्तक "द पासी: भारत के एक मूलनिवासी समुदाय की मानवशास्त्रीय यात्रा" (अंग्रेजी अनुवाद: रवि राजवंशी) के प्रकाशन और उद्देश्य पर आधिकारिक प्रेस विज्ञप्ति जारी की है। उनकी पूर्व पुस्तक "अंतःसलिला: सामाजिक न्याय से PDA तक" के बाद यह कृति भारत के सामाजिक इतिहास, सांस्कृतिक विरासत और ऐतिहासिक प्रतिनिधित्व पर उनके लेखन का एक महत्वपूर्ण विस्तार है।
+
+उत्तर प्रदेश अनुसूचित जाति एवं जनजाति आयोग की पूर्व सदस्य रहीं शारदा राज का कार्य लंबे समय से सामाजिक न्याय, सामुदायिक विकास और भारतीय समाज के ऐतिहासिक रूप से वंचित वर्गों के उत्थान से जुड़ा रहा है। वे ऐतिहासिक प्रलेखन को सामाजिक जागरूकता और बौद्धिक सशक्तिकरण का एक आवश्यक माध्यम मानती हैं।
+
+समृद्ध और जटिल सामाजिक इतिहास वाले प्रदेश उत्तर प्रदेश से आने के कारण, उनके लेखन में उन समुदायों के जीवित अनुभवों, परंपराओं और आकांक्षाओं की गहरी जमीनी समझ झलकती है जिनके योगदान को मुख्यधारा के ऐतिहासिक आख्यानों में प्रायः सीमित स्थान मिला है।
+
+"द पासी" सामुदायिक इतिहास को सहेजने, पहचान और सामाजिक रूपांतरण के प्रश्नों की पड़ताल करने तथा भारतीय सभ्यता के व्यापक ढाँचे में समुदाय की ऐतिहासिक यात्रा और सांस्कृतिक परंपराओं को गरिमा, संतुलित व्याख्या और विविध दृष्टिकोणों के सम्मान के साथ सामने रखने का प्रयास है। इसका उद्देश्य प्रबुद्ध जनसंवाद और भावी शोध को प्रोत्साहित करना है।
+
+पुस्तक से जुड़े संवाद, मीडिया संपर्क और पत्राचार के लिए पाठक, शोधकर्ता एवं संस्थान आधिकारिक ईमेल contact@shardaraj.in अथवा ग्राम बनियानी, पो. जेवां, पुवायाँ, शाहजहाँपुर, उत्तर प्रदेश 242401 पते पर संपर्क कर सकते हैं।`,
+    seo_title_en:
+      "Press Release: Sharda Raj Announces New Book 'The Pasi: An Anthropological Journey of an Indigenous Community in India'",
+    seo_title_hi:
+      "प्रेस विज्ञप्ति: शारदा राज की नई पुस्तक 'द पासी' — सामुदायिक इतिहास और सांस्कृतिक विरासत पर लेखन",
+    seo_description_en:
+      "Official press release announcing Sharda Raj's new book The Pasi: An Anthropological Journey of an Indigenous Community in India (English translation by Ravi Rajvanshi).",
+    seo_description_hi:
+      "शारदा राज की नई पुस्तक 'द पासी' (अंग्रेजी अनुवाद: रवि राजवंशी) के प्रकाशन पर आधिकारिक प्रेस विज्ञप्ति।",
+  },
   {
     id: "pr-01-antah-salila-release",
     slug: "official-release-note-antah-salila-samajik-nyay-se-pda-tak",
@@ -361,14 +494,14 @@ Equality is still unfinished. And as long as equality remains unfinished, the jo
   },
 ];
 
-export const SEEDED_PUBLIC_STATEMENTS: Tables<"public_statements">[] = [
+export const SEEDED_PUBLIC_STATEMENTS: PublicStatementItem[] = [
   {
     id: "stmt-01",
     published: true,
     published_at: "2026-11-24T09:30:00.000Z",
     updated_at: "2026-11-24T09:30:00.000Z",
-    title_en: "Sharda Raj — Author of Antah Salila: Samajik Nyay Se PDA Tak",
-    title_hi: "शारदा राज — लेखिका, अंतःसलिला: सामाजिक न्याय से PDA तक",
+    title_en: "Sharda Raj — Author of 'The Pasi' & 'Antah Salila'",
+    title_hi: "शारदा राज — लेखिका, 'द पासी' एवं 'अंतःसलिला'",
     content_en:
       "Democracy is not merely the changing of power. Its true success lies in every person living with dignity, sharing in opportunity and having their voice heard in decisions about their future.",
     content_hi:
@@ -387,7 +520,7 @@ export const SEEDED_PUBLIC_STATEMENTS: Tables<"public_statements">[] = [
   },
 ];
 
-export const SEEDED_TIMELINE_ITEMS: Tables<"timeline">[] = [
+export const SEEDED_TIMELINE_ITEMS: TimelineItem[] = [
   {
     id: "timeline-1972-birth",
     year: "1972",
@@ -507,9 +640,24 @@ export const SEEDED_TIMELINE_ITEMS: Tables<"timeline">[] = [
     image_url: null,
     created_at: "2026-11-28T00:00:00.000Z",
     updated_at: "2026-11-28T00:00:00.000Z",
-    title_en: "Publication of First Book",
-    title_hi: "प्रथम पुस्तक का प्रकाशन",
+    title_en: "Publication of First Book — Antah Salila",
+    title_hi: "प्रथम पुस्तक का प्रकाशन — अंतःसलिला",
     description_en: "Published her first book, Antah Salila: Samajik Nyay Se PDA Tak, in 2026.",
     description_hi: "वर्ष 2026 में अपनी प्रथम पुस्तक ‘अंतःसलिला: सामाजिक न्याय से PDA तक’ का प्रकाशन किया।",
+  },
+  {
+    id: "timeline-2026-the-pasi-book",
+    year: "2026",
+    display_order: 10,
+    published: true,
+    image_url: null,
+    created_at: "2026-11-30T10:00:00.000Z",
+    updated_at: "2026-11-30T10:00:00.000Z",
+    title_en: "Publication of Second Book — The Pasi",
+    title_hi: "द्वितीय पुस्तक का प्रकाशन — द पासी",
+    description_en:
+      "Authored 'The Pasi: An Anthropological Journey of an Indigenous Community in India' (English translation by Ravi Rajvanshi), preserving community history, cultural heritage and social representation.",
+    description_hi:
+      "‘द पासी: भारत के एक मूलनिवासी समुदाय की मानवशास्त्रीय यात्रा’ (अंग्रेजी अनुवाद: रवि राजवंशी) का लेखन किया, जो सामुदायिक इतिहास, सांस्कृतिक विरासत और ऐतिहासिक प्रतिनिधित्व के संरक्षण को समर्पित है।",
   },
 ];

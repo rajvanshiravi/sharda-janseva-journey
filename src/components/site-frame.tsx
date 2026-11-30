@@ -388,7 +388,7 @@ export function TextLink({
   );
 }
 
-function MediumIcon({ className = "size-5" }: { className?: string }) {
+export function MediumIcon({ className = "size-5" }: { className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className={className}>
       <circle cx="6.5" cy="12" r="5.5" />
@@ -398,7 +398,7 @@ function MediumIcon({ className = "size-5" }: { className?: string }) {
   );
 }
 
-function QuoraIcon({ className = "size-5" }: { className?: string }) {
+export function QuoraIcon({ className = "size-5" }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
